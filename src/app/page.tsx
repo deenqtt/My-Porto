@@ -1,79 +1,10 @@
 'use client';
 
-import { useState, useEffect, useRef } from 'react';
+import { useState, useEffect } from 'react';
 import Link from 'next/link';
 import { Github, Mail, Linkedin, ArrowUpRight, Terminal, Download, Menu, X, Send, Check, Loader2 } from 'lucide-react';
 import { projects, layerColor, type Proj } from '@/data/projects';
 import { StatusBadge } from '@/components/project-bits';
-
-// ─── Scramble text ────────────────────────────────────────────────────────────
-
-const CHARS = 'ABCDEFabcdef0123456789!@#$%';
-
-function useScramble(target: string, trigger: boolean) {
-  const [text, setText] = useState(target);
-  const raf = useRef(0);
-
-  useEffect(() => {
-    if (!trigger) {
-      setText(target);
-      return;
-    }
-    let iter = 0;
-    const tick = () => {
-      setText(
-        target
-          .split('')
-          .map((ch, i) => {
-            if (ch === ' ') return ' ';
-            if (i < iter) return target[i];
-            return CHARS[Math.floor(Math.random() * CHARS.length)];
-          })
-          .join('')
-      );
-      iter += 0.5;
-      if (iter < target.length) raf.current = requestAnimationFrame(tick);
-      else setText(target);
-    };
-    raf.current = requestAnimationFrame(tick);
-    return () => cancelAnimationFrame(raf.current);
-  }, [trigger, target]);
-
-  return text;
-}
-
-function Scramble({ children, className = '' }: { children: string; className?: string }) {
-  const [on, setOn] = useState(false);
-  const t = useScramble(children, on);
-  return (
-    <span className={className} onMouseEnter={() => setOn(true)} onMouseLeave={() => setOn(false)}>
-      {t}
-    </span>
-  );
-}
-
-// ─── Typed text ───────────────────────────────────────────────────────────────
-
-function Typed({ text, delay = 0, className = '' }: { text: string; delay?: number; className?: string }) {
-  const [shown, setShown] = useState('');
-  useEffect(() => {
-    const t0 = setTimeout(() => {
-      let i = 0;
-      const id = setInterval(() => {
-        setShown(text.slice(0, ++i));
-        if (i >= text.length) clearInterval(id);
-      }, 22);
-      return () => clearInterval(id);
-    }, delay);
-    return () => clearTimeout(t0);
-  }, [text, delay]);
-  return (
-    <span className={className}>
-      {shown}
-      {shown.length < text.length && <span className="animate-pulse text-[#bf5030]">▋</span>}
-    </span>
-  );
-}
 
 // ─── Section label ────────────────────────────────────────────────────────────
 
@@ -85,45 +16,6 @@ function SectionLabel({ index, label }: { index: string; label: string }) {
       </span>
       <div className="min-w-8 flex-1 h-px bg-[#1a1410]/10" />
     </div>
-  );
-}
-
-// ─── Noise ────────────────────────────────────────────────────────────────────
-
-function Noise() {
-  return (
-    <div
-      className="pointer-events-none fixed inset-0 z-50 opacity-[0.018]"
-      style={{
-        backgroundImage: `url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")`,
-        backgroundSize: '120px',
-        mixBlendMode: 'multiply',
-      }}
-    />
-  );
-}
-
-// ─── Cursor spotlight ─────────────────────────────────────────────────────────
-
-function CursorSpot() {
-  const ref = useRef<HTMLDivElement>(null);
-  useEffect(() => {
-    const fn = (e: MouseEvent) => {
-      if (ref.current) ref.current.style.transform = `translate(${e.clientX - 200}px,${e.clientY - 200}px)`;
-    };
-    window.addEventListener('mousemove', fn);
-    return () => window.removeEventListener('mousemove', fn);
-  }, []);
-  return (
-    <div
-      ref={ref}
-      className="pointer-events-none fixed top-0 left-0 w-[400px] h-[400px] rounded-full z-0"
-      style={{
-        background: 'radial-gradient(circle, rgba(191,80,48,0.07) 0%, transparent 65%)',
-        transition: 'transform 0.12s ease-out',
-        willChange: 'transform',
-      }}
-    />
   );
 }
 
@@ -235,9 +127,9 @@ function Nav() {
 // NOTE: every stat is backed by what's shown on this page — safe to be counted.
 const heroStats: [string, string][] = [
   ['11', 'protocols served'],
-  ['6', 'production systems'],
-  ['5', 'layers (hw → ml)'],
-  ['3+', 'live deployments'],
+  ['10', 'locks per controller'],
+  ['3', 'device channels'],
+  ['10→50→100', 'OTA rollout'],
 ];
 
 const recruiterSnapshot: [string, string][] = [
@@ -250,12 +142,6 @@ const recruiterSnapshot: [string, string][] = [
 function Hero() {
   return (
     <section className="relative min-h-[92svh] sm:min-h-screen flex flex-col justify-center px-4 sm:px-10 pt-20 pb-14 max-w-5xl mx-auto">
-      <div className="mb-4 sm:mb-5">
-        <span className="font-mono text-[11px] text-[#7a6e64]">
-          <Typed text="// initializing portfolio.exe" delay={300} />
-        </span>
-      </div>
-
       <div className="mb-5 sm:mb-6">
         <p className="font-mono text-[10px] sm:text-[11px] tracking-[0.18em] sm:tracking-[0.25em] text-[#bf5030] uppercase mb-4 max-w-[22rem] sm:max-w-none leading-relaxed">
           Software Engineer — Industrial IoT · Full-Stack Systems · Protocol Middleware
@@ -268,9 +154,8 @@ function Hero() {
 
       <div className="mt-6 sm:mt-8 max-w-[460px]">
         <p className="font-[family-name:var(--font-outfit)] text-[#7a6e64] text-sm leading-[1.85]">
-          I build industrial IoT systems across the software stack: protocol middleware, MQTT
-          telemetry, OTA infrastructure, APIs, and web control centers. I can also work close to
-          the device layer when firmware or field integration is part of the problem.
+          I started at PT GSPE wiring industrial panels. In early 2024, I moved into IoT software —
+          building protocol gateways, OTA tools, device firmware, and the dashboards around them.
         </p>
       </div>
 
@@ -393,9 +278,9 @@ function FeaturedCard({ p }: { p: Proj }) {
         <span className="font-mono text-[10px] text-[#7a6e64]/50">{p.n}</span>
         <StatusBadge status={p.status} />
       </div>
-      <Scramble className="font-[family-name:var(--font-rajdhani)] font-bold text-xl sm:text-2xl leading-tight text-[#1a1410] group-hover:text-[#bf5030] transition-colors">
+      <span className="font-[family-name:var(--font-rajdhani)] font-bold text-xl sm:text-2xl leading-tight text-[#1a1410] group-hover:text-[#bf5030] transition-colors">
         {p.title}
-      </Scramble>
+      </span>
       <span
         className="mt-2 self-start font-mono text-[10px] tracking-widest uppercase px-1.5 py-0.5 border"
         style={{ color, borderColor: `${color}40`, background: `${color}10` }}
@@ -778,10 +663,10 @@ function Footer() {
     <footer className="border-t border-[#1a1410]/8 py-8 px-4 sm:px-10">
       <div className="max-w-5xl mx-auto flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
         <span className="font-mono text-[10px] text-[#7a6e64] tracking-widest break-words">DEDEN HIDAYAT · 2026 · JAKARTA</span>
-        <span className="font-mono text-[10px] text-[#7a6e64]/50 break-words">built with next.js — real systems, real data</span>
+        <span className="font-mono text-[10px] text-[#7a6e64]/50 break-words">Industrial IoT · Full-Stack Software</span>
         <div className="flex items-center gap-2">
           <span className="w-1.5 h-1.5 rounded-full bg-[#3d6b5a] animate-pulse" />
-          <span className="font-mono text-[10px] text-[#7a6e64]">sys.status: online</span>
+          <span className="font-mono text-[10px] text-[#7a6e64]">available for selected work</span>
         </div>
       </div>
     </footer>
@@ -793,8 +678,6 @@ function Footer() {
 export default function Home() {
   return (
     <div id="top" className="min-h-screen bg-[#f0ede6] text-[#1a1410]" style={{ fontFamily: 'var(--font-outfit), sans-serif' }}>
-      <Noise />
-      <CursorSpot />
       <Nav />
       <Hero />
       <About />

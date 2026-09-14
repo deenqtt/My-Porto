@@ -52,7 +52,7 @@ export default function WorkDetail({ params }: { params: { slug: string } }) {
           )}
           {p.status === 'live' && (
             <span className="inline-flex items-center gap-1.5 font-mono text-[9px] tracking-widest uppercase text-[#3d6b5a]">
-              <span className="w-1.5 h-1.5 rounded-full bg-[#3d6b5a] animate-pulse" /> live
+              <span className="w-1.5 h-1.5 rounded-full bg-[#3d6b5a]" /> live demo
             </span>
           )}
         </div>
