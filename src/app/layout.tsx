@@ -23,15 +23,17 @@ const jetbrainsMono = JetBrains_Mono({
   display: 'swap',
 });
 
-const siteUrl = 'https://my-porto-coral.vercel.app';
+const siteUrl = process.env.NEXT_PUBLIC_SITE_URL ?? 'https://my-porto-coral.vercel.app';
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
-  title: 'Deden Hidayat — Software Engineer',
+  title: 'Deden Hidayat — Software Engineer · Industrial IoT',
   description:
-    'Software engineer bridging industrial hardware and the cloud — IoT protocols, telemetry middleware, and full-stack control centers. Firmware → middleware → API → frontend.',
+    'Software engineer building Industrial IoT systems across full-stack platforms, protocol middleware, realtime telemetry, OTA infrastructure, and device integration.',
   keywords: [
     'Software Engineer',
+    'Industrial IoT Software Engineer',
+    'Full-Stack IoT Engineer',
     'Industrial IoT',
     'Protocol Middleware',
     'MQTT',
@@ -47,16 +49,16 @@ export const metadata: Metadata = {
     type: 'website',
     locale: 'en_US',
     url: siteUrl,
-    title: 'Deden Hidayat — Software Engineer',
+    title: 'Deden Hidayat — Software Engineer · Industrial IoT',
     description:
-      'Bridging factory-floor hardware and the cloud — industrial protocols, telemetry middleware, full-stack dashboards.',
+      'Industrial IoT software engineer building protocol middleware, realtime telemetry, OTA systems, and full-stack dashboards.',
     siteName: 'Deden Hidayat',
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Deden Hidayat — Software Engineer',
+    title: 'Deden Hidayat — Software Engineer · Industrial IoT',
     description:
-      'Bridging factory-floor hardware and the cloud — industrial protocols, telemetry middleware, full-stack dashboards.',
+      'Industrial IoT software engineer building protocol middleware, realtime telemetry, OTA systems, and full-stack dashboards.',
   },
   robots: { index: true, follow: true },
 };

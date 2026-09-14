@@ -241,9 +241,9 @@ const heroStats: [string, string][] = [
 ];
 
 const recruiterSnapshot: [string, string][] = [
-  ['role', 'Full-Stack Software Engineer'],
-  ['focus', 'Industrial IoT / Realtime Systems'],
-  ['stack', 'Next.js · Python · MQTT'],
+  ['role', 'IoT Developer (Software)'],
+  ['focus', 'Full-Stack IoT / Protocol Middleware'],
+  ['stack', 'Python · TypeScript · MQTT'],
   ['status', 'Open to Remote / Freelance'],
 ];
 
@@ -258,7 +258,7 @@ function Hero() {
 
       <div className="mb-5 sm:mb-6">
         <p className="font-mono text-[10px] sm:text-[11px] tracking-[0.18em] sm:tracking-[0.25em] text-[#bf5030] uppercase mb-4 max-w-[22rem] sm:max-w-none leading-relaxed">
-          Software Engineer — IoT · Industrial Protocols · Fullstack
+          Software Engineer — Industrial IoT · Full-Stack Systems · Protocol Middleware
         </p>
         <h1 className="font-[family-name:var(--font-rajdhani)] font-bold leading-[0.88] text-[#1a1410]" style={{ letterSpacing: '-0.02em' }}>
           <span className="block text-[clamp(3rem,17vw,8rem)] sm:text-[clamp(3.5rem,12vw,8rem)]">DEDEN</span>
@@ -268,9 +268,9 @@ function Hero() {
 
       <div className="mt-6 sm:mt-8 max-w-[460px]">
         <p className="font-[family-name:var(--font-outfit)] text-[#7a6e64] text-sm leading-[1.85]">
-          I build systems that bridge factory-floor hardware and the cloud. Polling industrial
-          protocols, piping telemetry over MQTT, then surfacing it on Next.js control centers.
-          Firmware → middleware → API → frontend. The whole chain.
+          I build industrial IoT systems across the software stack: protocol middleware, MQTT
+          telemetry, OTA infrastructure, APIs, and web control centers. I can also work close to
+          the device layer when firmware or field integration is part of the problem.
         </p>
       </div>
 
@@ -332,13 +332,13 @@ function Hero() {
 // ─── About ────────────────────────────────────────────────────────────────────
 
 const quickFacts: [string, string][] = [
-  ['role', 'IoT Dev @ PT GSPE'],
+  ['role', 'IoT Developer (Software) @ PT GSPE'],
   ['based', 'Jakarta Barat, ID · UTC+7'],
   ['very into', 'making hw talk to sw'],
   ['protocols', 'Modbus, BACnet, SNMP, OPC-UA'],
   ['backend', 'Python, Flask, Node'],
   ['frontend', 'Next.js / React — ship it'],
-  ['started on', 'panel schematics & PCB'],
+  ['started on', 'panel wiring · Nov 2023'],
 ];
 
 function About() {
@@ -348,15 +348,15 @@ function About() {
       <div className="grid md:grid-cols-[1fr_300px] gap-10 md:gap-16">
         <div>
           <p className="font-[family-name:var(--font-outfit)] text-[#3d2e28] text-[15px] sm:text-base leading-[1.85] sm:leading-[1.9] mb-5">
-            I&apos;m a software engineer who lives where hardware meets the cloud. Started with
-            industrial-electronics foundations at SMK Negeri Jawa Tengah (2023) — panel schematics and
-            PCB design — which gave me the structural logic for complex systems. Now I build
-            middleware for 10+ industrial protocols and the dashboards that make their data useful.
+            I&apos;m a software engineer working where industrial devices meet the cloud. I joined PT GSPE
+            in November 2023, started with panel wiring, then moved into IoT software development in
+            early 2024. Today I build full-stack IoT platforms, protocol middleware, OTA systems, and
+            the dashboards that make device data useful.
           </p>
           <p className="font-[family-name:var(--font-outfit)] text-[#7a6e64] text-sm leading-[1.85]">
             The thing I actually care about: systems that work outside the lab. In the factory. On the
-            data-center floor. I&apos;ve wired the panels and shipped the dashboards, so I know what that
-            means for design decisions.
+            data-center floor. I understand the field context, but my main strength is turning device
+            and protocol complexity into software people can operate.
           </p>
         </div>
 
@@ -521,15 +521,22 @@ const exps = [
     period: '2024 — now',
     role: 'IoT Developer',
     co: 'PT GSPE',
-    note: 'Built a protocol gateway serving 11 industrial protocols from one source, shipped a fleet OTA control plane with staged rollout + auto-rollback, and built an ESP32 access controller (firmware → software) driving locks over RS485/Modbus. Delivered the SMARTRACK DCIM control center, plus AI/ML systems for production monitoring and predictive maintenance.',
+    note: 'Built Protocol OUT and OTA Central independently, and built LockAccessController end to end across firmware and software. Contributed full-stack IoT features and telemetry pipelines to SMARTRACK as part of a team, plus AI/ML systems for production monitoring and predictive maintenance.',
     tags: ['Python', 'C/C++', 'MQTT', 'Modbus', 'Next.js', 'AI/ML'],
+  },
+  {
+    period: 'Nov — Dec 2023',
+    role: 'Panel Wiring / Industrial Electronics',
+    co: 'PT GSPE',
+    note: 'Started at PT GSPE working on industrial panel wiring before transitioning into IoT software development in early 2024.',
+    tags: ['Panel Wiring', 'Industrial Electronics'],
   },
   {
     period: '2020 — 2023',
     role: 'Teknik Elektronika Industri (SMK)',
     co: 'SMK Negeri Jawa Tengah',
-    note: 'Industrial electronics — panel schematics, PCB design, and microcontrollers. The structural logic behind how I approach hardware-software systems today.',
-    tags: ['PCB Design', 'Panel Wiring', 'C++', 'Electronics'],
+    note: 'Industrial electronics foundations: schematics, microcontrollers, and hardware-software integration.',
+    tags: ['Electronics', 'Microcontrollers'],
   },
 ];
 
