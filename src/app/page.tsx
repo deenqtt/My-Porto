@@ -1,691 +1,217 @@
-'use client';
+import { ArrowUpRight, FileText } from 'lucide-react';
+import {
+  education,
+  experience,
+  siteProfile,
+  stackColumns,
+} from '@/data/projects';
+import { Navbar } from '@/components/navbar';
+import { HeroCinema } from '@/components/hero-cinema';
+import { WorkShowcase } from '@/components/work-showcase';
+import { ContactForm } from '@/components/contact-form';
+import { CopyEmailButton } from '@/components/copy-email-button';
+import { FooterCommandButton } from '@/components/footer-command-button';
 
-import { useState, useEffect } from 'react';
-import Link from 'next/link';
-import { Github, Mail, Linkedin, ArrowUpRight, Terminal, Download, Menu, X, Send, Check, Loader2 } from 'lucide-react';
-import { projects, layerColor, type Proj } from '@/data/projects';
-import { StatusBadge } from '@/components/project-bits';
-
-// ─── Section label ────────────────────────────────────────────────────────────
-
-function SectionLabel({ index, label }: { index: string; label: string }) {
+export default function HomePage() {
   return (
-    <div className="flex items-center gap-3 sm:gap-4 mb-10 sm:mb-16 min-w-0">
-      <span className="font-mono text-[10px] text-[#7a6e64] tracking-[0.2em] sm:tracking-[0.3em] uppercase whitespace-nowrap shrink-0">
-        {index} &nbsp;/&nbsp; {label}
-      </span>
-      <div className="min-w-8 flex-1 h-px bg-[#1a1410]/10" />
-    </div>
-  );
-}
+    <div className="min-h-screen bg-[var(--bg)] text-[var(--ink)]">
+      <Navbar />
 
-// ─── Nav ──────────────────────────────────────────────────────────────────────
+      <main>
+        <HeroCinema />
 
-const navItems: [string, string][] = [
-  ['work', '#projects'],
-  ['stack', '#stack'],
-  ['exp', '#experience'],
-  ['contact', '#contact'],
-];
+        <WorkShowcase />
 
-function Nav() {
-  const [scrolled, setScrolled] = useState(false);
-  const [open, setOpen] = useState(false);
-
-  useEffect(() => {
-    const fn = () => setScrolled(window.scrollY > 48);
-    window.addEventListener('scroll', fn);
-    return () => window.removeEventListener('scroll', fn);
-  }, []);
-
-  useEffect(() => {
-    const fn = () => {
-      if (window.innerWidth >= 768) setOpen(false);
-    };
-    window.addEventListener('resize', fn);
-    return () => window.removeEventListener('resize', fn);
-  }, []);
-
-  return (
-    <header
-      className={`fixed top-0 left-0 right-0 z-40 transition-all duration-300 ${
-        scrolled || open ? 'border-b border-[#1a1410]/8 bg-[#f0ede6]/90 backdrop-blur-sm' : ''
-      }`}
-    >
-      <div className="max-w-5xl mx-auto px-4 sm:px-10 h-14 flex items-center justify-between">
-        <a
-          href="#top"
-          onClick={() => setOpen(false)}
-          className="font-mono text-[10px] sm:text-[11px] text-[#7a6e64] tracking-widest min-w-0 truncate"
+        {/* Experience, Education & Core Stack */}
+        <section
+          id="experience"
+          className="border-t border-[var(--border)] scroll-mt-14 py-20 sm:py-28"
         >
-          deden@sys:~$
-        </a>
-        <nav className="hidden md:flex items-center gap-8">
-          {navItems.map(([l, h]) => (
-            <a
-              key={l}
-              href={h}
-              className="font-mono text-[11px] text-[#7a6e64] hover:text-[#1a1410] transition-colors tracking-widest uppercase"
-            >
-              {l}
-            </a>
-          ))}
-          <a
-            href="/resume.pdf"
-            download
-            className="font-mono text-[11px] text-[#bf5030] hover:text-[#1a1410] transition-colors tracking-widest uppercase border border-[#bf5030]/30 px-2.5 py-1"
-          >
-            cv
-          </a>
-        </nav>
-
-        <button
-          type="button"
-          aria-label={open ? 'Close menu' : 'Open menu'}
-          aria-expanded={open}
-          aria-controls="mobile-nav"
-          onClick={() => setOpen((value) => !value)}
-          className="md:hidden inline-flex h-10 w-10 shrink-0 items-center justify-center border border-[#1a1410]/15 text-[#7a6e64] transition-colors hover:border-[#bf5030]/40 hover:text-[#bf5030]"
-        >
-          {open ? <X size={16} /> : <Menu size={16} />}
-        </button>
-      </div>
-
-      {open && (
-        <nav
-          id="mobile-nav"
-          className="md:hidden border-t border-[#1a1410]/8 bg-[#f0ede6]/95 px-4 py-3 shadow-[0_18px_40px_rgba(26,20,16,0.08)] backdrop-blur-sm"
-        >
-          <div className="max-w-5xl mx-auto grid grid-cols-2 gap-2">
-            {navItems.map(([l, h]) => (
-              <a
-                key={l}
-                href={h}
-                onClick={() => setOpen(false)}
-                className="font-mono text-[11px] text-[#7a6e64] hover:text-[#1a1410] transition-colors tracking-widest uppercase border border-[#1a1410]/10 px-3 py-3"
-              >
-                {l}
-              </a>
-            ))}
-            <a
-              href="/resume.pdf"
-              download
-              onClick={() => setOpen(false)}
-              className="col-span-2 font-mono text-[11px] text-[#bf5030] hover:text-[#1a1410] transition-colors tracking-widest uppercase border border-[#bf5030]/30 px-3 py-3"
-            >
-              cv
-            </a>
-          </div>
-        </nav>
-      )}
-    </header>
-  );
-}
-
-// ─── Hero ─────────────────────────────────────────────────────────────────────
-
-// NOTE: every stat is backed by what's shown on this page — safe to be counted.
-const heroStats: [string, string][] = [
-  ['11', 'protocols served'],
-  ['10', 'locks per controller'],
-  ['3', 'device channels'],
-  ['10→50→100', 'OTA rollout'],
-];
-
-const recruiterSnapshot: [string, string][] = [
-  ['role', 'IoT Developer (Software)'],
-  ['focus', 'Full-Stack IoT / Protocol Middleware'],
-  ['stack', 'Python · TypeScript · MQTT'],
-  ['status', 'Open to Remote / Freelance'],
-];
-
-function Hero() {
-  return (
-    <section className="relative min-h-[92svh] sm:min-h-screen flex flex-col justify-center px-4 sm:px-10 pt-20 pb-14 max-w-5xl mx-auto">
-      <div className="mb-5 sm:mb-6">
-        <p className="font-mono text-[10px] sm:text-[11px] tracking-[0.18em] sm:tracking-[0.25em] text-[#bf5030] uppercase mb-4 max-w-[22rem] sm:max-w-none leading-relaxed">
-          Software Engineer — Industrial IoT · Full-Stack Systems · Protocol Middleware
-        </p>
-        <h1 className="font-[family-name:var(--font-rajdhani)] font-bold leading-[0.88] text-[#1a1410]" style={{ letterSpacing: '-0.02em' }}>
-          <span className="block text-[clamp(3rem,17vw,8rem)] sm:text-[clamp(3.5rem,12vw,8rem)]">DEDEN</span>
-          <span className="block text-[clamp(3rem,17vw,8rem)] sm:text-[clamp(3.5rem,12vw,8rem)] text-[#bf5030]">HIDAYAT</span>
-        </h1>
-      </div>
-
-      <div className="mt-6 sm:mt-8 max-w-[460px]">
-        <p className="font-[family-name:var(--font-outfit)] text-[#7a6e64] text-sm leading-[1.85]">
-          I started at PT GSPE wiring industrial panels. In early 2024, I moved into IoT software —
-          building protocol gateways, OTA tools, device firmware, and the dashboards around them.
-        </p>
-      </div>
-
-      <div
-        aria-label="Recruiter Snapshot"
-        className="mt-8 grid max-w-3xl grid-cols-1 border border-[#1a1410]/10 bg-[#1a1410]/[0.03] min-[480px]:grid-cols-2 lg:grid-cols-4"
-      >
-        {recruiterSnapshot.map(([label, value], index) => (
-          <div
-            key={label}
-            className={`min-w-0 border-[#1a1410]/10 bg-[#f0ede6]/80 px-4 py-3 ${
-              index < recruiterSnapshot.length - 1 ? 'border-b' : ''
-            } ${index % 2 === 0 ? 'min-[480px]:border-r' : ''} ${
-              index < 2 ? 'min-[480px]:border-b' : 'min-[480px]:border-b-0'
-            } ${index < recruiterSnapshot.length - 1 ? 'lg:border-r' : 'lg:border-r-0'} lg:border-b-0`}
-          >
-            <div className="font-mono text-[9px] uppercase tracking-[0.22em] text-[#bf5030]/70">{label}</div>
-            <div className="mt-1 font-mono text-[10px] leading-relaxed text-[#3d2e28]">{value}</div>
-          </div>
-        ))}
-      </div>
-
-      <div className="mt-8 sm:mt-10 flex flex-col sm:flex-row sm:flex-wrap sm:items-center gap-4 sm:gap-6">
-        <a
-          href="#projects"
-          className="group flex w-full sm:w-auto items-center justify-center gap-2 font-mono text-[11px] tracking-widest text-[#1a1410] uppercase border border-[#1a1410]/20 px-5 py-3 hover:border-[#bf5030] hover:text-[#bf5030] transition-all"
-        >
-          see the work
-          <ArrowUpRight
-            size={11}
-            className="group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform"
-          />
-        </a>
-        <a
-          href="mailto:dedenh842@gmail.com"
-          className="font-mono text-[11px] tracking-widest text-[#7a6e64] hover:text-[#1a1410] transition-colors uppercase break-all"
-        >
-          dedenh842@gmail.com
-        </a>
-      </div>
-
-      <div className="mt-12 sm:mt-20 grid grid-cols-2 gap-x-6 gap-y-6 sm:flex sm:flex-wrap sm:items-end sm:gap-10">
-        {heroStats.map(([num, label]) => (
-          <div key={label}>
-            <div className="font-[family-name:var(--font-rajdhani)] font-bold text-2xl text-[#1a1410]">{num}</div>
-            <div className="font-mono text-[10px] text-[#7a6e64] tracking-widest mt-0.5">{label}</div>
-          </div>
-        ))}
-      </div>
-
-      <div className="absolute bottom-10 right-10 hidden md:flex flex-col items-end gap-1">
-        <span className="font-mono text-[9px] text-[#1a1410]/15 tracking-widest uppercase">scroll</span>
-        <div className="w-px h-12 bg-gradient-to-b from-[#1a1410]/15 to-transparent" />
-      </div>
-    </section>
-  );
-}
-
-// ─── About ────────────────────────────────────────────────────────────────────
-
-const quickFacts: [string, string][] = [
-  ['role', 'IoT Developer (Software) @ PT GSPE'],
-  ['based', 'Jakarta Barat, ID · UTC+7'],
-  ['very into', 'making hw talk to sw'],
-  ['protocols', 'Modbus, BACnet, SNMP, OPC-UA'],
-  ['backend', 'Python, Flask, Node'],
-  ['frontend', 'Next.js / React — ship it'],
-  ['started on', 'panel wiring · Nov 2023'],
-];
-
-function About() {
-  return (
-    <section className="py-16 sm:py-28 px-4 sm:px-10 max-w-5xl mx-auto border-t border-[#1a1410]/8">
-      <SectionLabel index="01" label="who" />
-      <div className="grid md:grid-cols-[1fr_300px] gap-10 md:gap-16">
-        <div>
-          <p className="font-[family-name:var(--font-outfit)] text-[#3d2e28] text-[15px] sm:text-base leading-[1.85] sm:leading-[1.9] mb-5">
-            I&apos;m a software engineer working where industrial devices meet the cloud. I joined PT GSPE
-            in November 2023, started with panel wiring, then moved into IoT software development in
-            early 2024. Today I build full-stack IoT platforms, protocol middleware, OTA systems, and
-            the dashboards that make device data useful.
-          </p>
-          <p className="font-[family-name:var(--font-outfit)] text-[#7a6e64] text-sm leading-[1.85]">
-            The thing I actually care about: systems that work outside the lab. In the factory. On the
-            data-center floor. I understand the field context, but my main strength is turning device
-            and protocol complexity into software people can operate.
-          </p>
-        </div>
-
-        <div className="bg-[#e8e4db] border border-[#1a1410]/8 p-4 sm:p-5 min-w-0">
-          <div className="font-mono text-[10px] text-[#bf5030]/70 tracking-widest mb-4 flex items-center gap-2">
-            <Terminal size={10} /> quick_facts
-          </div>
-          {quickFacts.map(([k, v]) => (
-            <div
-              key={k}
-              className="grid grid-cols-[5.75rem_1fr] gap-3 py-1.5 border-b border-[#1a1410]/6 last:border-0 text-xs min-w-0"
-            >
-              <span className="font-mono text-[#bf5030]/60">{k}</span>
-              <span className="font-mono text-[#3d2e28]/70 min-w-0 break-words">{v}</span>
-            </div>
-          ))}
-        </div>
-      </div>
-    </section>
-  );
-}
-
-// ─── Projects ─────────────────────────────────────────────────────────────────
-
-function FeaturedCard({ p }: { p: Proj }) {
-  const color = layerColor[p.layer] ?? '#bf5030';
-  return (
-    <Link
-      href={`/work/${p.slug}`}
-      className="group flex flex-col border border-[#1a1410]/10 bg-[#f0ede6] p-5 sm:p-6 transition-colors hover:border-[#bf5030]/40 min-w-0"
-      style={{ borderTopColor: color, borderTopWidth: 2 }}
-    >
-      <div className="flex items-center justify-between gap-3 mb-3">
-        <span className="font-mono text-[10px] text-[#7a6e64]/50">{p.n}</span>
-        <StatusBadge status={p.status} />
-      </div>
-      <span className="font-[family-name:var(--font-rajdhani)] font-bold text-xl sm:text-2xl leading-tight text-[#1a1410] group-hover:text-[#bf5030] transition-colors">
-        {p.title}
-      </span>
-      <span
-        className="mt-2 self-start font-mono text-[10px] tracking-widest uppercase px-1.5 py-0.5 border"
-        style={{ color, borderColor: `${color}40`, background: `${color}10` }}
-      >
-        {p.layer}
-      </span>
-      <p className="mt-4 font-[family-name:var(--font-outfit)] text-[#3d2e28] text-[13px] sm:text-sm leading-[1.7] font-medium">
-        {p.impact}
-      </p>
-      <div className="mt-5 pt-4 border-t border-[#1a1410]/8 flex items-center justify-between gap-3">
-        <span className="font-mono text-[10px] tracking-widest uppercase text-[#7a6e64] group-hover:text-[#bf5030] transition-colors inline-flex items-center gap-1">
-          view project
-          <ArrowUpRight size={11} className="group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
-        </span>
-        {p.demo && <span className="font-mono text-[9px] tracking-widest uppercase text-[#bf5030]">live demo</span>}
-      </div>
-    </Link>
-  );
-}
-
-function ProjectRow({ p }: { p: Proj }) {
-  const color = layerColor[p.layer] ?? '#bf5030';
-  return (
-    <Link href={`/work/${p.slug}`} className="block border-b border-[#1a1410]/8 group">
-      <div className="grid grid-cols-[2rem_1fr] gap-x-3 gap-y-2 py-5 px-1 sm:px-2 hover:bg-[#1a1410]/[0.02] transition-colors sm:flex sm:items-start sm:gap-5">
-        <span className="font-mono text-[10px] text-[#7a6e64]/50 pt-1 sm:pt-0.5 w-7 shrink-0">{p.n}</span>
-        <div className="flex-1 min-w-0">
-          <div className="flex items-start sm:items-baseline gap-2 sm:gap-3 flex-wrap min-w-0">
-            <span className="font-[family-name:var(--font-rajdhani)] font-bold text-lg sm:text-xl leading-tight text-[#1a1410] group-hover:text-[#bf5030] transition-colors">
-              {p.title}
-            </span>
-            <span
-              className="font-mono text-[10px] tracking-widest uppercase px-1.5 py-0.5 border break-words"
-              style={{ color, borderColor: `${color}40`, background: `${color}10` }}
-            >
-              {p.layer}
-            </span>
-          </div>
-          <p className="mt-2 font-[family-name:var(--font-outfit)] text-[#7a6e64] text-[13px] leading-[1.7] max-w-2xl">
-            {p.impact}
-          </p>
-        </div>
-        <div className="hidden sm:flex flex-col items-end gap-1 shrink-0 pt-0.5">
-          <StatusBadge status={p.status} />
-          <span className="font-mono text-[10px] text-[#7a6e64]/40 group-hover:text-[#bf5030] transition-colors">→</span>
-        </div>
-      </div>
-    </Link>
-  );
-}
-
-function Projects() {
-  const featured = projects.filter((p) => p.featured);
-  const rest = projects.filter((p) => !p.featured);
-  return (
-    <section id="projects" className="py-16 sm:py-28 px-4 sm:px-10 max-w-5xl mx-auto border-t border-[#1a1410]/8">
-      <SectionLabel index="02" label="selected work" />
-      <div className="grid md:grid-cols-2 gap-4 mb-12">
-        {featured.map((p) => (
-          <FeaturedCard key={p.n} p={p} />
-        ))}
-      </div>
-      {rest.length > 0 && (
-        <>
-          <div className="font-mono text-[10px] text-[#7a6e64]/60 tracking-[0.25em] uppercase mb-2">
-            more work
-          </div>
-          <div className="border-t border-[#1a1410]/8">
-            {rest.map((p) => (
-              <ProjectRow key={p.n} p={p} />
-            ))}
-          </div>
-        </>
-      )}
-    </section>
-  );
-}
-
-
-// ─── Stack ────────────────────────────────────────────────────────────────────
-
-const stackGroups = [
-  { label: 'embedded', items: ['C / C++', 'ESP32', 'Raspberry Pi', 'NanoPi', 'ESP-IDF', 'Arduino', 'RS485'] },
-  {
-    label: 'protocols',
-    items: ['Modbus RTU/TCP', 'BACnet/IP', 'SNMP', 'EtherNet/IP', 'OPC-UA', 'MQTT', 'IEC 61850', 'Sparkplug B'],
-  },
-  { label: 'backend', items: ['Python', 'Flask', 'Node.js', 'PostgreSQL', 'Prisma', 'Supabase', 'Docker'] },
-  { label: 'frontend', items: ['Next.js', 'React', 'TypeScript', 'Tailwind CSS', 'WebSocket', 'Flutter'] },
-];
-
-function Stack() {
-  return (
-    <section id="stack" className="py-16 sm:py-20 px-4 sm:px-10 max-w-5xl mx-auto border-t border-[#1a1410]/8">
-      <SectionLabel index="03" label="stack" />
-      <div className="grid grid-cols-1 min-[380px]:grid-cols-2 md:grid-cols-4 gap-8 sm:gap-10">
-        {stackGroups.map((g) => (
-          <div key={g.label} className="min-w-0">
-            <div className="font-mono text-[10px] tracking-[0.3em] text-[#bf5030]/70 uppercase mb-4">{g.label}</div>
-            <ul className="space-y-2">
-              {g.items.map((item) => (
-                <li
-                  key={item}
-                  className="font-mono text-[11px] text-[#7a6e64] hover:text-[#1a1410] transition-colors flex items-start gap-2 break-words"
-                >
-                  <span className="text-[#bf5030]/30 shrink-0">—</span>
-                  <span>{item}</span>
-                </li>
-              ))}
-            </ul>
-          </div>
-        ))}
-      </div>
-    </section>
-  );
-}
-
-// ─── Experience ───────────────────────────────────────────────────────────────
-
-// NOTE: verify dates/titles against your real record before publishing.
-const exps = [
-  {
-    period: '2024 — now',
-    role: 'IoT Developer',
-    co: 'PT GSPE',
-    note: 'Built Protocol OUT and OTA Central independently, and built LockAccessController end to end across firmware and software. Contributed full-stack IoT features and telemetry pipelines to SMARTRACK as part of a team, plus AI/ML systems for production monitoring and predictive maintenance.',
-    tags: ['Python', 'C/C++', 'MQTT', 'Modbus', 'Next.js', 'AI/ML'],
-  },
-  {
-    period: 'Nov — Dec 2023',
-    role: 'Panel Wiring / Industrial Electronics',
-    co: 'PT GSPE',
-    note: 'Started at PT GSPE working on industrial panel wiring before transitioning into IoT software development in early 2024.',
-    tags: ['Panel Wiring', 'Industrial Electronics'],
-  },
-  {
-    period: '2020 — 2023',
-    role: 'Teknik Elektronika Industri (SMK)',
-    co: 'SMK Negeri Jawa Tengah',
-    note: 'Industrial electronics foundations: schematics, microcontrollers, and hardware-software integration.',
-    tags: ['Electronics', 'Microcontrollers'],
-  },
-];
-
-function Experience() {
-  return (
-    <section id="experience" className="py-16 sm:py-28 px-4 sm:px-10 max-w-5xl mx-auto border-t border-[#1a1410]/8">
-      <SectionLabel index="04" label="experience" />
-      <div className="space-y-10 sm:space-y-12">
-        {exps.map((e, i) => (
-          <div key={i} className="grid sm:grid-cols-[150px_1fr] gap-4 sm:gap-10">
-            <div className="font-mono text-[11px] text-[#7a6e64] tracking-wider pt-0.5">{e.period}</div>
-            <div>
-              <div className="flex items-baseline gap-3 flex-wrap mb-1">
-                <span className="font-[family-name:var(--font-rajdhani)] font-bold text-lg text-[#1a1410]">{e.role}</span>
-                <span className="font-mono text-[11px] text-[#bf5030]/70">@ {e.co}</span>
+          <div className="max-w-[1120px] mx-auto px-5 sm:px-8 space-y-16">
+            <div className="grid grid-cols-1 lg:grid-cols-[240px_1fr] gap-8 lg:gap-12">
+              <div>
+                <h2 className="text-2xl sm:text-[28px] font-medium tracking-[-0.03em] text-[var(--ink)]">
+                  Experience
+                </h2>
+                <p className="mt-1.5 text-sm text-[var(--ink-secondary)]">
+                  From industrial electrical panels to full-stack IoT software.
+                </p>
               </div>
-              <p className="font-[family-name:var(--font-outfit)] text-[#7a6e64] text-sm leading-[1.8] mb-3 max-w-xl">{e.note}</p>
-              <div className="flex flex-wrap gap-2">
-                {e.tags.map((t) => (
-                  <span
-                    key={t}
-                    className="font-mono text-[10px] px-2 py-0.5 text-[#7a6e64] bg-[#1a1410]/[0.04] border border-[#1a1410]/10"
+
+              <div className="divide-y divide-[var(--border)] border-t border-b border-[var(--border)]">
+                {experience.map((item) => (
+                  <div
+                    key={`${item.period}-${item.role}`}
+                    className="grid grid-cols-1 sm:grid-cols-[160px_1fr] gap-2 sm:gap-6 py-5"
                   >
-                    {t}
-                  </span>
+                    <div className="font-mono text-xs text-[var(--ink-muted)] tabular-nums pt-0.5">
+                      {item.period}
+                    </div>
+                    <div className="space-y-1">
+                      <h3 className="text-[15px] font-medium text-[var(--ink)]">
+                        {item.role}{' '}
+                        <span className="text-[var(--ink-secondary)] font-normal">
+                          · {item.org}
+                        </span>
+                      </h3>
+                      <p className="text-sm text-[var(--ink-secondary)] leading-relaxed">
+                        {item.summary}
+                      </p>
+                    </div>
+                  </div>
+                ))}
+              </div>
+            </div>
+
+            <div className="grid grid-cols-1 lg:grid-cols-[240px_1fr] gap-8 lg:gap-12">
+              <div>
+                <h2 className="text-xl sm:text-2xl font-medium tracking-[-0.03em] text-[var(--ink)]">
+                  Education
+                </h2>
+              </div>
+
+              <div className="divide-y divide-[var(--border)] border-t border-b border-[var(--border)]">
+                {education.map((item) => (
+                  <div
+                    key={`${item.period}-${item.org}`}
+                    className="grid grid-cols-1 sm:grid-cols-[160px_1fr] gap-2 sm:gap-6 py-5"
+                  >
+                    <div className="font-mono text-xs text-[var(--ink-muted)] tabular-nums pt-0.5">
+                      {item.period}
+                    </div>
+                    <div className="space-y-1">
+                      <h3 className="text-[15px] font-medium text-[var(--ink)]">
+                        {item.role}{' '}
+                        <span className="text-[var(--ink-secondary)] font-normal">
+                          · {item.org}
+                        </span>
+                      </h3>
+                      <p className="text-sm text-[var(--ink-secondary)] leading-relaxed">
+                        {item.summary}
+                      </p>
+                    </div>
+                  </div>
+                ))}
+              </div>
+            </div>
+
+            {/* Quiet 4-column core stack */}
+            <div className="pt-4 border-t border-[var(--border)]">
+              <div className="grid grid-cols-2 lg:grid-cols-4 gap-8">
+                {stackColumns.map((column) => (
+                  <div key={column.label} className="space-y-3">
+                    <h3 className="font-mono text-xs text-[var(--ink-muted)]">
+                      {column.label}
+                    </h3>
+                    <ul className="space-y-1.5 text-sm text-[var(--ink-secondary)]">
+                      {column.items.map((tech) => (
+                        <li key={tech} className="text-[var(--ink)]/90">
+                          {tech}
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
                 ))}
               </div>
             </div>
           </div>
-        ))}
-      </div>
-    </section>
-  );
-}
+        </section>
 
-// ─── Contact ──────────────────────────────────────────────────────────────────
-
-type FormState = 'idle' | 'sending' | 'sent' | 'error';
-
-const inputCls =
-  'w-full bg-[#f0ede6] border border-[#1a1410]/12 px-3 py-2.5 font-mono text-[12px] text-[#1a1410] placeholder:text-[#7a6e64]/50 focus:border-[#bf5030] focus:outline-none transition-colors';
-
-function ContactForm() {
-  const [form, setForm] = useState({ name: '', email: '', subject: '', message: '' });
-  const [state, setState] = useState<FormState>('idle');
-  const [error, setError] = useState('');
-
-  const set = (k: keyof typeof form) => (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) =>
-    setForm((f) => ({ ...f, [k]: e.target.value }));
-
-  async function onSubmit(e: React.FormEvent) {
-    e.preventDefault();
-    setState('sending');
-    setError('');
-    try {
-      const res = await fetch('/api/contact', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(form),
-      });
-      const data = await res.json().catch(() => ({}));
-      if (!res.ok) {
-        setError(data.error ?? 'Failed to send message.');
-        setState('error');
-        return;
-      }
-      setState('sent');
-      setForm({ name: '', email: '', subject: '', message: '' });
-    } catch {
-      setError('Network error. Try again.');
-      setState('error');
-    }
-  }
-
-  if (state === 'sent') {
-    return (
-      <div className="bg-[#e8e4db] border border-[#1a1410]/8 p-6 flex flex-col items-start gap-3 min-w-0">
-        <div className="flex items-center gap-2 text-[#3d6b5a]">
-          <Check size={16} />
-          <span className="font-mono text-[12px] tracking-wider uppercase">message sent</span>
-        </div>
-        <p className="font-mono text-[11px] text-[#7a6e64] leading-relaxed">
-          Thanks — landed in my inbox. I&apos;ll reply to {form.email || 'your email'} soon.
-        </p>
-        <button
-          type="button"
-          onClick={() => setState('idle')}
-          className="font-mono text-[10px] tracking-widest uppercase text-[#bf5030] hover:text-[#1a1410] transition-colors"
+        {/* Contact */}
+        <section
+          id="contact"
+          className="border-t border-[var(--border)] scroll-mt-14 py-20 sm:py-28"
         >
-          send another
-        </button>
-      </div>
-    );
-  }
+          <div className="max-w-[1120px] mx-auto px-5 sm:px-8">
+            <div className="grid grid-cols-1 md:grid-cols-[1fr_1.15fr] gap-10 lg:gap-16 items-start">
+              <div className="space-y-6">
+                <div className="space-y-2.5">
+                  <h2 className="text-2xl sm:text-[32px] font-medium tracking-[-0.03em] leading-tight text-[var(--ink)]">
+                    Let&apos;s build something reliable.
+                  </h2>
+                  <p className="text-[15px] text-[var(--ink-secondary)] leading-relaxed max-w-md">
+                    Open to IoT platforms, protocol middleware, and full-stack systems.
+                  </p>
+                </div>
 
-  return (
-    <form
-      onSubmit={onSubmit}
-      className="bg-[#e8e4db] border border-[#1a1410]/8 p-4 sm:p-6 space-y-4 min-w-0"
-    >
-      <div className="font-mono text-[10px] text-[#bf5030]/70 tracking-widest uppercase flex items-center gap-2">
-        <Terminal size={10} /> send_message
-      </div>
-      <div className="grid sm:grid-cols-2 gap-4">
-        <input
-          aria-label="Your name"
-          className={inputCls}
-          placeholder="name"
-          value={form.name}
-          onChange={set('name')}
-          maxLength={100}
-          required
-        />
-        <input
-          aria-label="Your email"
-          type="email"
-          className={inputCls}
-          placeholder="email"
-          value={form.email}
-          onChange={set('email')}
-          maxLength={200}
-          required
-        />
-      </div>
-      <input
-        aria-label="Subject"
-        className={inputCls}
-        placeholder="subject"
-        value={form.subject}
-        onChange={set('subject')}
-        maxLength={200}
-        required
-      />
-      <textarea
-        aria-label="Message"
-        className={`${inputCls} resize-none`}
-        placeholder="message"
-        rows={5}
-        value={form.message}
-        onChange={set('message')}
-        maxLength={2000}
-        required
-      />
-      {state === 'error' && (
-        <p className="font-mono text-[11px] text-[#bf5030] break-words">{error}</p>
-      )}
-      <button
-        type="submit"
-        disabled={state === 'sending'}
-        className="group flex items-center justify-center gap-2 w-full font-mono text-[11px] tracking-widest uppercase text-[#1a1410] border border-[#bf5030]/40 bg-[#bf5030]/10 px-5 py-3 hover:border-[#bf5030] hover:text-[#bf5030] transition-all disabled:opacity-50 disabled:cursor-not-allowed"
-      >
-        {state === 'sending' ? (
-          <>
-            <Loader2 size={12} className="animate-spin" /> sending
-          </>
-        ) : (
-          <>
-            send message <Send size={12} className="group-hover:translate-x-0.5 transition-transform" />
-          </>
-        )}
-      </button>
-    </form>
-  );
-}
+                <div className="border-t border-[var(--border)]">
+                  <CopyEmailButton />
 
-function Contact() {
-  return (
-    <section id="contact" className="py-16 sm:py-28 px-4 sm:px-10 max-w-5xl mx-auto border-t border-[#1a1410]/8">
-      <SectionLabel index="05" label="contact" />
-      <div className="grid md:grid-cols-2 gap-10 md:gap-16 items-start">
-        <div className="min-w-0">
-          <h2
-            className="font-[family-name:var(--font-rajdhani)] font-bold text-[clamp(2.35rem,12vw,4.5rem)] sm:text-[clamp(2.5rem,7vw,4.5rem)] text-[#1a1410] leading-tight mb-6"
-            style={{ letterSpacing: '-0.02em' }}
-          >
-            GOT A REAL
-            <br />
-            <span className="text-[#bf5030]">PROBLEM?</span>
-          </h2>
-          <p className="font-[family-name:var(--font-outfit)] text-[#7a6e64] text-sm leading-[1.85] max-w-sm mb-6">
-            Need someone who can walk from the hardware abstraction layer to the user dashboard?
-            Industrial protocols, telemetry middleware, control centers — that&apos;s home.
-          </p>
+                  <a
+                    href={siteProfile.github}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="flex items-center justify-between gap-3 py-3 border-b border-[var(--border)] group"
+                  >
+                    <div>
+                      <span className="block font-mono text-[11px] text-[var(--ink-muted)]">
+                        GitHub
+                      </span>
+                      <span className="text-sm font-medium text-[var(--ink)] group-hover:opacity-80 transition-opacity">
+                        github.com/deenqtt
+                      </span>
+                    </div>
+                    <ArrowUpRight className="h-4 w-4 text-[var(--ink-muted)] group-hover:text-[var(--ink)] transition-colors" />
+                  </a>
 
-          <div className="mb-8 border border-[#1a1410]/10 bg-[#1a1410]/[0.03] p-4 max-w-sm">
-            <div className="font-mono text-[9px] tracking-[0.22em] uppercase text-[#bf5030]/70 mb-3">
-              what i build for you
+                  <a
+                    href={siteProfile.linkedin}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="flex items-center justify-between gap-3 py-3 border-b border-[var(--border)] group"
+                  >
+                    <div>
+                      <span className="block font-mono text-[11px] text-[var(--ink-muted)]">
+                        LinkedIn
+                      </span>
+                      <span className="text-sm font-medium text-[var(--ink)] group-hover:opacity-80 transition-opacity">
+                        Deden Hidayat
+                      </span>
+                    </div>
+                    <ArrowUpRight className="h-4 w-4 text-[var(--ink-muted)] group-hover:text-[var(--ink)] transition-colors" />
+                  </a>
+
+                  <a
+                    href={siteProfile.cvUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="flex items-center justify-between gap-3 py-3 border-b border-[var(--border)] group"
+                  >
+                    <div>
+                      <span className="block font-mono text-[11px] text-[var(--ink-muted)]">
+                        Curriculum Vitae
+                      </span>
+                      <span className="text-sm font-medium text-[var(--ink)] group-hover:opacity-80 transition-opacity">
+                        Download CV (PDF)
+                      </span>
+                    </div>
+                    <FileText className="h-4 w-4 text-[var(--ink-muted)] group-hover:text-[var(--ink)] transition-colors" />
+                  </a>
+                </div>
+              </div>
+
+              <ContactForm />
             </div>
-            <ul className="space-y-2">
-              {[
-                'Industrial protocol middleware & gateways (Modbus, MQTT, BACnet, OPC-UA…)',
-                'IoT telemetry pipelines & realtime control dashboards (Next.js)',
-                'Firmware + hardware + fullstack — the whole chain, one hand',
-              ].map((s) => (
-                <li key={s} className="font-mono text-[11px] text-[#3d2e28]/80 leading-relaxed flex items-start gap-2">
-                  <span className="text-[#bf5030]/40 shrink-0">—</span>
-                  <span>{s}</span>
-                </li>
-              ))}
-            </ul>
+          </div>
+        </section>
+      </main>
+
+      {/* Minimal Footer */}
+      <footer className="border-t border-[var(--border)]">
+        <div className="max-w-[1120px] mx-auto px-5 sm:px-8 py-8 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 text-xs text-[var(--ink-muted)]">
+          <div className="flex flex-wrap items-center gap-x-2 gap-y-1">
+            <span className="text-[var(--ink)] font-medium">{siteProfile.name}</span>
+            <span>·</span>
+            <span>Jakarta ({siteProfile.timezone})</span>
+            <span>·</span>
+            <span>{siteProfile.role}</span>
+            <span>·</span>
+            <span className="font-mono tabular-nums">© 2026</span>
           </div>
 
-          <div className="space-y-3">
-            {[
-              { icon: <Mail size={13} />, label: 'dedenh842@gmail.com', href: 'mailto:dedenh842@gmail.com', ext: false },
-              { icon: <Github size={13} />, label: 'github.com/deenqtt', href: 'https://github.com/deenqtt', ext: true },
-              {
-                icon: <Linkedin size={13} />,
-                label: 'linkedin.com/in/deden-hidayat',
-                href: 'https://www.linkedin.com/in/deden-hidayat-a0b08524a/',
-                ext: true,
-              },
-              { icon: <Download size={13} />, label: 'download cv (pdf)', href: '/resume.pdf', ext: false },
-            ].map((c) => (
-              <a
-                key={c.label}
-                href={c.href}
-                target={c.ext ? '_blank' : undefined}
-                rel={c.ext ? 'noreferrer' : undefined}
-                className="flex items-center gap-3 text-[#7a6e64] hover:text-[#1a1410] transition-colors group"
-              >
-                <span className="text-[#bf5030]/50 group-hover:text-[#bf5030] transition-colors shrink-0">{c.icon}</span>
-                <span className="font-mono text-[11px] min-w-0 break-all">{c.label}</span>
-              </a>
-            ))}
-          </div>
+          <FooterCommandButton />
         </div>
-
-        <ContactForm />
-      </div>
-    </section>
-  );
-}
-
-// ─── Footer ───────────────────────────────────────────────────────────────────
-
-function Footer() {
-  return (
-    <footer className="border-t border-[#1a1410]/8 py-8 px-4 sm:px-10">
-      <div className="max-w-5xl mx-auto flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
-        <span className="font-mono text-[10px] text-[#7a6e64] tracking-widest break-words">DEDEN HIDAYAT · 2026 · JAKARTA</span>
-        <span className="font-mono text-[10px] text-[#7a6e64]/50 break-words">Industrial IoT · Full-Stack Software</span>
-        <div className="flex items-center gap-2">
-          <span className="w-1.5 h-1.5 rounded-full bg-[#3d6b5a] animate-pulse" />
-          <span className="font-mono text-[10px] text-[#7a6e64]">available for selected work</span>
-        </div>
-      </div>
-    </footer>
-  );
-}
-
-// ─── Page ─────────────────────────────────────────────────────────────────────
-
-export default function Home() {
-  return (
-    <div id="top" className="min-h-screen bg-[#f0ede6] text-[#1a1410]" style={{ fontFamily: 'var(--font-outfit), sans-serif' }}>
-      <Nav />
-      <Hero />
-      <About />
-      <Projects />
-      <Stack />
-      <Experience />
-      <Contact />
-      <Footer />
+      </footer>
     </div>
   );
 }

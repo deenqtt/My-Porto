@@ -1,122 +1,340 @@
-// Single source of truth for projects — read by the homepage cards and the
-// /work/[slug] detail pages. Keep `impact` code-verified; add real deploy
-// numbers as they're confirmed.
+export type ProjectCategory = 'Platforms' | 'Protocols & Fleet' | 'Side Projects';
 
-export interface Proj {
+export interface ProjectScreenshot {
+  label: string;
+  src: string;
+  alt: string;
+  width: number;
+  height: number;
+  tone: 'dark' | 'light';
+}
+
+export interface ProjectVideo {
+  src: string;
+  poster: string;
+  alt: string;
+  tone: 'dark' | 'light';
+}
+
+export interface Project {
   slug: string;
-  n: string;
   title: string;
-  layer: string;
-  impact: string; // one-line hook — the outcome
-  blurb: string;
+  shortTitle: string;
+  category: ProjectCategory;
+  eyebrow: string;
+  outcome: string; // <= 14 words, punchy card copy
+  overview: string; // <= 2 lines for /work/[slug]
+  hardProblem: string; // <= 2 lines for /work/[slug]
+  deliverables: string[]; // 3-4 concise 1-line bullets
+  role: string;
+  scope: string;
+  year: string;
+  status: 'Live Demo' | 'Production · Private' | 'Open Source' | 'Open Hardware';
   tech: string[];
-  status: 'live' | 'private';
-  role?: string; // set when it's a team project — be honest about scope
-  hard?: string; // the hard technical part — for engineers
-  diagram?: 'protocol' | 'ota' | 'ml'; // architecture proof for headless work
   demo?: string;
   repo?: string;
+  video?: ProjectVideo;
+  screenshots?: ProjectScreenshot[];
+  widget?: 'protocol-router' | 'ota-rollout';
   featured?: boolean;
 }
 
-export const layerColor: Record<string, string> = {
-  'DCIM · Fullstack': '#bf5030',
-  'Industrial Middleware': '#3d6b5a',
-  'Firmware · Full-Stack': '#8b6914',
-  'AI · ML · MLOps': '#5a3d7a',
-  'Fleet Infra · DevOps': '#2f5f6f',
-  Robotics: '#3d2e28',
-};
+export const siteProfile = {
+  name: 'Deden Hidayat',
+  role: 'IoT Developer',
+  headline: 'IoT Developer building industrial platforms, protocol gateways & real-time dashboards.',
+  availability: 'IoT Developer · PT GSPE · Available for selected work',
+  location: 'Jakarta, Indonesia',
+  timezone: 'UTC+7',
+  email: 'dedenh842@gmail.com',
+  github: 'https://github.com/deenqtt',
+  linkedin: 'https://www.linkedin.com/in/deden-hidayat-a0b08524a/',
+  cvUrl: '/CV-DedenHidayat.pdf',
+  siteUrl: process.env.NEXT_PUBLIC_SITE_URL ?? 'https://my-porto-coral.vercel.app',
+} as const;
 
-export const projects: Proj[] = [
+export const projects: Project[] = [
   {
     slug: 'smartrack',
-    n: '001',
     title: 'SMARTRACK — DCIM Platform',
-    layer: 'DCIM · Fullstack',
-    impact: 'Real-time data-center control center — monitors power, cooling and multi-protocol IoT with PUE/carbon tracking.',
-    blurb:
-      'Full-stack DCIM platform. Real-time MQTT/WebSocket telemetry, multi-protocol IoT (Modbus, SNMP), drag-and-drop automation, RBAC + AES-256.',
-    tech: ['Next.js', 'TypeScript', 'Prisma', 'PostgreSQL', 'MQTT', 'Docker'],
-    status: 'live',
-    role: 'Team project — I contributed full-stack IoT features and telemetry pipelines.',
-    hard: 'Fanning real-time telemetry out to many live dashboards over WebSocket without state drift between clients.',
+    shortTitle: 'SMARTRACK DCIM',
+    category: 'Platforms',
+    eyebrow: 'DCIM · Live Demo',
+    outcome:
+      'Real-time data-center monitoring, multi-protocol telemetry, and on-site BMS Protocol OUT integration.',
+    overview:
+      'Full-stack DCIM platform inside the NexaBrick ARM64 IIoT monorepo delivering 3D rack visualization, live rPDU power metering, and alerting.',
+    hardProblem:
+      'Fanning high-frequency MQTT and Modbus telemetry out to live multi-rack dashboards while exporting synchronized BMS points via Protocol OUT.',
+    deliverables: [
+      'Shipped SmartRack Display UI with interactive 3D rack viewport and per-rack rPDU metering.',
+      'Delivered on-site BMS Protocol OUT integration exposing live telemetry to building management systems.',
+      'Resolved Linux/I2C field driver reliability issues across ARM64 edge nodes.',
+      'Built WebSocket telemetry pipelines, RBAC controls, and threshold alerting workflows.',
+    ],
+    role: 'Core Contributor',
+    scope: 'Full-Stack UI · Telemetry · On-Site BMS',
+    year: '2024 — Present',
+    status: 'Live Demo',
+    tech: ['Next.js', 'TypeScript', 'MQTT', 'Modbus / BACnet', 'Prisma', 'Docker ARM64'],
     demo: 'https://smartrack-software.vercel.app/',
     repo: 'https://github.com/deenqtt/smartrack-software',
-    featured: true,
-  },
-  {
-    slug: 'protocol-out',
-    n: '002',
-    title: 'Protocol OUT — Industrial Gateway',
-    layer: 'Industrial Middleware',
-    impact: 'One gateway serves 11 industrial protocols in parallel — SNMP, Modbus, BACnet, PROFINET, GOOSE, OPC-UA, IEC104, Sparkplug.',
-    blurb:
-      'Protocol middleware exposing one shared data source through 11 protocol servers at once. Multi-threaded, MQTT-configurable, deployed via systemd. PROFINET runs on a native C core.',
-    tech: ['Python', 'C', 'Modbus', 'BACnet', 'PROFINET', 'GOOSE / IEC 61850', 'OPC-UA', 'SNMP', 'Sparkplug B', 'systemd'],
-    status: 'private',
-    role: 'Solo project — designed and implemented the gateway and protocol services.',
-    hard: '11 protocol stacks in one process reading one source without races — PROFINET needed a native C core for real-time timing; GOOSE runs raw L2 multicast.',
-    diagram: 'protocol',
-    featured: true,
-  },
-  {
-    slug: 'lockaccesscontroller',
-    n: '003',
-    title: 'LockAccessController',
-    layer: 'Firmware · Full-Stack',
-    impact: 'ESP32 access controller — firmware + software. One controller drives up to 10 locks over RS485/Modbus, reachable over three channels at once.',
-    blurb:
-      'Door access-control system. ESP32 Modbus master over RS485, dry-contact sensors, offline-safe logging (RTC + EEPROM). Reachable over three independent channels: embedded web UI, WebSocket, and MQTT.',
-    tech: ['ESP32', 'C++', 'ESP-IDF', 'Modbus RTU', 'RS485', 'MQTT', 'WebSocket', 'W5500'],
-    status: 'private',
-    role: 'Solo project — built the firmware, device communication, and embedded web interface.',
-    hard: 'One ESP32 acting as Modbus master to 10 locks while serving HTTP + WebSocket + MQTT in parallel, with offline-safe logging via RTC + EEPROM.',
-    featured: true,
-  },
-  {
-    slug: 'ml-predictive-maintenance',
-    n: '004',
-    title: 'ML Predictive-Maintenance Engine',
-    layer: 'AI · ML · MLOps',
-    impact: 'Predictive-maintenance ML engine — bearing-fault (CWRU), remaining-useful-life (FEMTO), battery SoH, vibration anomaly. Runs as a Docker sidecar.',
-    blurb:
-      'Stateless FastAPI ML service for an industrial IoT platform. Trained models for RUL, fault classification, thermal and energy forecasting; degraded rule-based fallback so the app never hard-fails when ML is absent.',
-    tech: ['Python', 'FastAPI', 'scikit-learn', 'LightGBM', 'NumPy', 'Docker'],
-    status: 'private',
-    role: 'Built as part of the internal IoT platform work; scope focused on the ML sidecar and inference pipeline.',
-    hard: 'Clean split — feature-engineering in TypeScript, model inference in Python — plus a degraded rule-based fallback so the app never hard-fails when the ML sidecar is absent.',
-    diagram: 'ml',
+    video: {
+      src: '/media/smartrack-demo.mp4',
+      poster: '/media/smartrack-poster.webp',
+      alt: 'SMARTRACK DCIM product reel showing 3D rack HMI, live telemetry overview, and rPDU power dashboards',
+      tone: 'dark',
+    },
+    screenshots: [
+      {
+        label: 'Overview UI',
+        src: '/media/smartrack-ui.webp',
+        alt: 'SMARTRACK Overview UI showing 3D multi-rack data center viewport and telemetry status',
+        width: 1024,
+        height: 600,
+        tone: 'dark',
+      },
+      {
+        label: 'Power / rPDU',
+        src: '/media/smartrack-power-ui.webp',
+        alt: 'SMARTRACK Power dashboard displaying total load and per-rack rPDU voltage, current, and power factor',
+        width: 1024,
+        height: 600,
+        tone: 'dark',
+      },
+    ],
     featured: true,
   },
   {
     slug: 'ota-central',
-    n: '005',
-    title: 'OTA Central — Fleet Update Control Plane',
-    layer: 'Fleet Infra · DevOps',
-    impact: 'Updates remote devices with zero site visits — CI→GHCR releases, staged rollout 10→50→100%, health-checked auto-rollback.',
-    blurb:
-      'OTA control plane. GitHub Actions registers GHCR images as releases; operator promotes and rolls out to the fleet; pull-based agents reconcile desired state every 45s, health-check, and roll back on failure.',
-    tech: ['Next.js', 'React 19', 'Prisma', 'PostgreSQL', 'GitHub Actions', 'GHCR', 'Docker'],
-    status: 'private',
-    role: 'Solo project — designed and implemented the OTA control plane and rollout flow.',
-    hard: 'Pull-based, not push — the server only writes each device its desired version; agents reconcile, health-check, and roll back on their own. Idempotent CI so release calls are safe to retry.',
-    diagram: 'ota',
+    title: 'NexaBrick OTA Central',
+    shortTitle: 'NexaBrick OTA Central',
+    category: 'Protocols & Fleet',
+    eyebrow: 'Fleet Infra · Solo',
+    outcome:
+      'GitOps fleet control plane with staged 10→50→100% canary rollouts and auto-rollback.',
+    overview:
+      'Pull-based GitOps OTA platform (Balena/Mender pattern) letting operators promote immutable SHA-256 releases across remote ARM64 gateways with zero site visits.',
+    hardProblem:
+      'Keeping intermittent edge nodes convergent without brittle push pipelines—agents pull desired state every 45s, verify digests, health-check, and roll back autonomously.',
+    deliverables: [
+      'Built CI webhook intake registering immutable GHCR SHA-256 digests as signed fleet releases.',
+      'Implemented staged canary waves (10% → 50% → 100%) with automatic error-threshold halt.',
+      'Engineered autonomous edge reconciliation agents with health probes and self-healing rollback.',
+      'Designed dark-mode operations console tracking fleet convergence, drift, and audit logs.',
+    ],
+    role: 'Solo Author',
+    scope: 'Control Plane · Edge Agent · CI/CD',
+    year: '2025',
+    status: 'Production · Private',
+    tech: ['Next.js', 'PostgreSQL', 'Prisma', 'Docker', 'GHCR', 'Python'],
+    screenshots: [
+      {
+        label: 'Operations Console',
+        src: '/media/ota-console.webp',
+        alt: 'NexaBrick OTA Central control plane showing fleet convergence, canary wave rollout, and audit logs',
+        width: 1440,
+        height: 900,
+        tone: 'dark',
+      },
+    ],
+    widget: 'ota-rollout',
+    featured: true,
+  },
+  {
+    slug: 'protocol-out',
+    title: 'NexaBrick-Node — Protocol OUT',
+    shortTitle: 'NexaBrick-Node Gateway',
+    category: 'Protocols & Fleet',
+    eyebrow: 'Industrial Middleware',
+    outcome:
+      'One edge gateway serving 11 industrial protocols concurrently from a unified bus.',
+    overview:
+      'ARM Linux protocol middleware exposing one normalized MQTT telemetry bus across 11 industrial servers simultaneously with rule-chain automation and WireGuard VPN.',
+    hardProblem:
+      'Running 11 protocol stacks concurrently without lock contention—PROFINET uses a native C core for cyclic timing while IEC 61850 GOOSE runs raw L2 multicast.',
+    deliverables: [
+      'Architected unified MQTT-to-protocol routing for Modbus, BACnet, OPC-UA, SNMPv3, and IEC-104.',
+      'Integrated native C PROFINET cyclic IO core and raw Layer-2 IEC 61850 GOOSE publisher.',
+      'Added Sparkplug B, EtherNet/IP, OCPP, and I2C adapters managed via systemd services.',
+      'Built web configuration UI with live point mapping, rule chains, and WireGuard remote tunnels.',
+    ],
+    role: 'Primary Contributor',
+    scope: 'Protocol Engine · Edge Linux · Web UI',
+    year: '2024 — Present',
+    status: 'Production · Private',
+    tech: ['Python', 'C', 'MQTT', 'systemd', 'Modbus / BACnet', 'WireGuard'],
+    widget: 'protocol-router',
+    featured: true,
+  },
+  {
+    slug: 'iotbomlist',
+    title: 'IOT BOM List — Hardware PLM',
+    shortTitle: 'IOT BOM List PLM',
+    category: 'Platforms',
+    eyebrow: 'Manufacturing Web App',
+    outcome:
+      'Electronics manufacturing PLM unifying BOM shortage analytics, 2D Gerber, and 3D STEP.',
+    overview:
+      'Internal hardware manufacturing platform consolidating multi-supplier BOM pricing, real-time shortage tracking, browser-based 2D/3D PCB inspection, and assembly sign-off.',
+    hardProblem:
+      'Rendering 1,000+ mesh 3D STEP assemblies and interactive 2D Gerber/iBOM solder layers smoothly inside standard browsers alongside live distributor shortage data.',
+    deliverables: [
+      'Built real-time BOM analytics and Shortage Center tracking deficits across LCSC, Mouser, and DigiKey.',
+      'Integrated interactive 2D Gerber / iBOM solder mode via gerber-to-svg for assembly technicians.',
+      'Engineered Three.js + occt-import-js 3D STEP CAD viewer with release gate approvals.',
+      'Automated printable assembly SOP generation backed by Hono, Prisma, and PostgreSQL.',
+    ],
+    role: 'Primary Contributor',
+    scope: 'Full-Stack PLM · WebGL 3D · Backend API',
+    year: '2025',
+    status: 'Production · Private',
+    tech: ['Hono', 'Next.js', 'Three.js', 'PostgreSQL', 'Prisma', 'occt-import-js'],
+    screenshots: [
+      {
+        label: 'Analytics',
+        src: '/media/iotbomlist-analytics.webp',
+        alt: 'IOT BOM List Analytics showing 1,142 parts, price coverage, supplier reach, and project readiness',
+        width: 1440,
+        height: 813,
+        tone: 'light',
+      },
+      {
+        label: 'Shortage Center',
+        src: '/media/iotbomlist-shortage.webp',
+        alt: 'IOT BOM List Shortage Center tracking component deficits across electronics distributors',
+        width: 1440,
+        height: 813,
+        tone: 'light',
+      },
+    ],
   },
   {
     slug: 'amr',
-    n: '006',
-    title: 'AMR — Autonomous Robot + Web Control',
-    layer: 'Robotics',
-    impact: 'Browser-controlled autonomous mobile robot — SLAM mapping, Nav2 navigation, auto-docking. Ran in simulation and on real hardware.',
-    blurb:
-      'ROS2 Humble + Gazebo AMR with a Vue 3 control UI. SLAM, Nav2, waypoint missions, keepout zones, auto-docking, live map and camera — all from the browser.',
-    tech: ['ROS2', 'Gazebo', 'Nav2', 'SLAM', 'Vue 3', 'FastAPI', 'Docker'],
-    status: 'private',
-    role: 'Team project — I owned the web control UI + simulation stack.',
+    title: 'ROS 2 AMR Fleet Control',
+    shortTitle: 'ROS 2 AMR Control',
+    category: 'Platforms',
+    eyebrow: 'Robotics · Open Repo',
+    outcome:
+      'Browser-based autonomous robot console for SLAM mapping, Nav2 routes, and docking.',
+    overview:
+      'Full-stack ROS 2 Jazzy autonomous mobile robot platform combining a Vue 3 live map console, FastAPI mission backend, Jetson rclpy agent, and multi-arch Docker CI.',
+    hardProblem:
+      'Streaming live occupancy grids, inflation costmaps, and LiDAR scans into a responsive RBAC browser console while keeping mission dispatch deterministic.',
+    deliverables: [
+      'Built Vue 3 web console for live SLAM maps, inflation costmaps, LiDAR overlays, and waypoint missions.',
+      'Implemented FastAPI + WebSocket bridge connecting browser operators to Jetson rclpy/Nav2 nodes.',
+      'Added keepout zones, auto-docking workflows, battery telemetry, and PySide6 onboard kiosk UI.',
+      'Configured multi-arch amd64/arm64 Docker builds running identically in simulation and hardware.',
+    ],
+    role: 'Web Console & Stack',
+    scope: 'Vue 3 UI · FastAPI · ROS 2 Docker',
+    year: '2025',
+    status: 'Open Source',
+    tech: ['ROS 2 Jazzy', 'Vue 3', 'FastAPI', 'TypeScript', 'Docker'],
+    repo: 'https://github.com/deenqtt/ros2-software-amr',
+    screenshots: [
+      {
+        label: 'Nav2 Console',
+        src: '/media/amr-dashboard.webp',
+        alt: 'ROS 2 AMR web console showing live Nav2 costmap, LiDAR scan, path planning, and mission telemetry',
+        width: 1440,
+        height: 900,
+        tone: 'light',
+      },
+    ],
+  },
+  {
+    slug: 'usbc-pd-smart-psu',
+    title: 'USB-C PD 60W Smart PSU',
+    shortTitle: 'USB-C PD 60W PSU',
+    category: 'Side Projects',
+    eyebrow: 'Side Project · Personal Hardware',
+    outcome:
+      'Open-hardware 60W USB-C PD bench supply with OLED telemetry and OpenSCAD case.',
+    overview:
+      'Personal open-hardware exploration: a credit-card-sized (85 × 54 mm) programmable USB-C PD bench supply with INA226 current monitoring, e-Fuse protection, and 3D-printed shell.',
+    hardProblem:
+      'Packing 60W USB-C PD negotiation, precision INA226 current sensing, thermal relief, and an OLED telemetry UI into a clean 4-layer JLCPCB-ready PCB.',
+    deliverables: [
+      'Designed 4-layer Rev-B.2 schematic and PCB in KiCad 9 with zero ERC/DRC errors.',
+      'Integrated ESP32-C3 telemetry controller, INA226 e-Fuse current limiter, and live OLED readout.',
+      'Modeled parametric OpenSCAD enclosure and rendered exploded assembly visuals in Blender.',
+      'Published full schematics, BOM, and manufacturing files under CERN-OHL-S-2.0.',
+    ],
+    role: 'Solo Side Project',
+    scope: 'Personal Hardware · Open Source',
+    year: '2025 — 2026',
+    status: 'Open Hardware',
+    tech: ['KiCad 9', 'ESP32-C3', 'OpenSCAD', 'CERN-OHL-S-2.0'],
+    repo: 'https://github.com/deenqtt/usbc-pd-smart-psu',
+    video: {
+      src: '/media/usbc-psu-demo.mp4',
+      poster: '/media/usbc-psu-poster.webp',
+      alt: 'USB-C PD 60W Smart PSU 3D showcase featuring live OLED voltage readout and exploded PCB enclosure',
+      tone: 'light',
+    },
   },
 ];
 
-export function getProject(slug: string): Proj | undefined {
-  return projects.find((p) => p.slug === slug);
+export function getProject(slug: string): Project | undefined {
+  return projects.find((project) => project.slug === slug);
 }
+
+export interface TimelineEntry {
+  period: string;
+  role: string;
+  org: string;
+  summary: string;
+}
+
+export const experience: TimelineEntry[] = [
+  {
+    period: '2024 — Present',
+    role: 'IoT Developer',
+    org: 'PT GSPE',
+    summary:
+      'Full-stack DCIM platforms, 11-protocol gateways, GitOps OTA fleet control, and on-site BMS Protocol OUT integration.',
+  },
+  {
+    period: 'Nov — Dec 2023',
+    role: 'Panel Wiring',
+    org: 'PT GSPE',
+    summary:
+      'Industrial electrical panel assembly before transitioning into IoT software engineering.',
+  },
+];
+
+export const education: TimelineEntry[] = [
+  {
+    period: '2026 — 2030',
+    role: 'B.Sc. Informatics Engineering',
+    org: 'Universitas Dian Nusantara (UNDIRA)',
+    summary: 'S1 Teknik Informatika · Started Sept 2026.',
+  },
+  {
+    period: '2020 — 2023',
+    role: 'Industrial Electronics',
+    org: 'SMK Negeri Jawa Tengah',
+    summary: 'Electronics, microcontrollers, and industrial control systems.',
+  },
+];
+
+export const stackColumns: Array<{ label: string; items: string[] }> = [
+  {
+    label: 'Platforms',
+    items: ['Next.js', 'React', 'TypeScript', 'Vue 3', 'Three.js'],
+  },
+  {
+    label: 'Backend',
+    items: ['Python', 'FastAPI', 'Hono', 'Node.js', 'PostgreSQL', 'Prisma'],
+  },
+  {
+    label: 'Protocols',
+    items: ['MQTT', 'Modbus', 'BACnet', 'OPC-UA', 'SNMPv3', 'PROFINET', 'GOOSE'],
+  },
+  {
+    label: 'Infra & Edge',
+    items: ['Docker (ARM64)', 'GitOps OTA', 'GitHub Actions', 'WireGuard', 'Linux'],
+  },
+];

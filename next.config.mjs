@@ -1,5 +1,8 @@
 /** @type {import('next').NextConfig} */
 const nextConfig = {
+  images: {
+    unoptimized: true,
+  },
   async headers() {
     return [
       {
@@ -18,8 +21,9 @@ const nextConfig = {
               "default-src 'self'",
               "script-src 'self' 'unsafe-inline' 'unsafe-eval'",
               "style-src 'self' 'unsafe-inline'",
-              "img-src 'self' data:",
-              "font-src 'self'",
+              "img-src 'self' data: blob:",
+              "media-src 'self'",
+              "font-src 'self' data:",
               "connect-src 'self'",
               "frame-ancestors 'none'",
             ].join('; '),

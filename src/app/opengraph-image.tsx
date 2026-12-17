@@ -1,6 +1,6 @@
 import { ImageResponse } from 'next/og';
 
-export const alt = 'Deden Hidayat — Software Engineer · Industrial IoT';
+export const alt = 'Deden Hidayat — IoT Developer';
 export const size = { width: 1200, height: 630 };
 export const contentType = 'image/png';
 
@@ -14,34 +14,81 @@ export default function OpengraphImage() {
           display: 'flex',
           flexDirection: 'column',
           justifyContent: 'space-between',
-          backgroundColor: '#f0ede6',
-          padding: '72px 80px',
-          fontFamily: 'sans-serif',
+          backgroundColor: '#050505',
+          color: '#f5f5f7',
+          padding: '68px 80px',
+          fontFamily: 'system-ui, -apple-system, sans-serif',
         }}
       >
-        <div style={{ display: 'flex', fontSize: 22, letterSpacing: 4, color: '#7a6e64' }}>
-          deden@sys:~$
+        <div
+          style={{
+            display: 'flex',
+            alignItems: 'center',
+            justifyContent: 'space-between',
+          }}
+        >
+          <div style={{ display: 'flex', alignItems: 'center', gap: 12 }}>
+            <div
+              style={{
+                width: 10,
+                height: 10,
+                borderRadius: 9999,
+                backgroundColor: '#22c55e',
+              }}
+            />
+            <span style={{ fontSize: 22, color: '#a1a1aa' }}>
+              Deden Hidayat · Jakarta
+            </span>
+          </div>
+          <span
+            style={{
+              fontSize: 18,
+              color: '#71717a',
+              border: '1px solid rgba(255,255,255,0.14)',
+              borderRadius: 999,
+              padding: '8px 18px',
+            }}
+          >
+            IoT Developer
+          </span>
         </div>
 
-        <div style={{ display: 'flex', flexDirection: 'column' }}>
-          <div style={{ display: 'flex', fontSize: 26, letterSpacing: 6, color: '#bf5030', marginBottom: 16 }}>
-            SOFTWARE ENGINEER — IoT · INDUSTRIAL PROTOCOLS · FULLSTACK
+        <div style={{ display: 'flex', flexDirection: 'column', gap: 20, maxWidth: 960 }}>
+          <div
+            style={{
+              fontSize: 72,
+              fontWeight: 600,
+              letterSpacing: '-0.04em',
+              lineHeight: 1.04,
+              color: '#f5f5f7',
+            }}
+          >
+            Industrial platforms, protocol gateways & real-time dashboards.
           </div>
-          <div style={{ display: 'flex', fontSize: 130, fontWeight: 700, color: '#1a1410', lineHeight: 1 }}>
-            DEDEN
-          </div>
-          <div style={{ display: 'flex', fontSize: 130, fontWeight: 700, color: '#bf5030', lineHeight: 1 }}>
-            HIDAYAT
+          <div
+            style={{
+              fontSize: 26,
+              color: '#a1a1aa',
+              lineHeight: 1.4,
+            }}
+          >
+            DCIM · 11-Protocol Edge Gateways · GitOps OTA Fleets · Full-Stack Web
           </div>
         </div>
 
-        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-          <div style={{ display: 'flex', fontSize: 24, color: '#7a6e64' }}>
-            firmware → middleware → API → frontend
-          </div>
-          <div style={{ display: 'flex', fontSize: 22, color: '#7a6e64', letterSpacing: 2 }}>
-            github.com/deenqtt
-          </div>
+        <div
+          style={{
+            display: 'flex',
+            justifyContent: 'space-between',
+            alignItems: 'center',
+            borderTop: '1px solid rgba(255,255,255,0.1)',
+            paddingTop: 28,
+            fontSize: 20,
+            color: '#71717a',
+          }}
+        >
+          <span>my-porto-coral.vercel.app</span>
+          <span>github.com/deenqtt</span>
         </div>
       </div>
     ),

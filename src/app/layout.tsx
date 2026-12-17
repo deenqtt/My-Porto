@@ -1,72 +1,84 @@
 import type { Metadata } from 'next';
-import { Rajdhani, Outfit, JetBrains_Mono } from 'next/font/google';
+import { GeistSans } from 'geist/font/sans';
+import { GeistMono } from 'geist/font/mono';
+import { siteProfile } from '@/data/projects';
+import { AppShellProvider } from '@/components/theme-provider';
+import { CommandPalette } from '@/components/command-palette';
+import { MediaLightbox } from '@/components/media-lightbox';
 import './globals.css';
 
-const rajdhani = Rajdhani({
-  subsets: ['latin'],
-  weight: ['400', '500', '600', '700'],
-  variable: '--font-rajdhani',
-  display: 'swap',
-});
-
-const outfit = Outfit({
-  subsets: ['latin'],
-  weight: ['300', '400', '500', '600'],
-  variable: '--font-outfit',
-  display: 'swap',
-});
-
-const jetbrainsMono = JetBrains_Mono({
-  subsets: ['latin'],
-  weight: ['400', '500'],
-  variable: '--font-mono',
-  display: 'swap',
-});
-
-const siteUrl = process.env.NEXT_PUBLIC_SITE_URL ?? 'https://my-porto-coral.vercel.app';
-
 export const metadata: Metadata = {
-  metadataBase: new URL(siteUrl),
-  title: 'Deden Hidayat — Software Engineer · Industrial IoT',
+  metadataBase: new URL(siteProfile.siteUrl),
+  title: {
+    default: 'Deden Hidayat — IoT Developer',
+    template: '%s · Deden Hidayat',
+  },
   description:
-    'Software engineer building Industrial IoT systems across full-stack platforms, protocol middleware, realtime telemetry, OTA infrastructure, and device integration.',
+    'IoT Developer building industrial platforms, 11-protocol edge gateways, GitOps OTA fleet infrastructure, and real-time full-stack web dashboards.',
   keywords: [
-    'Software Engineer',
-    'Industrial IoT Software Engineer',
-    'Full-Stack IoT Engineer',
+    'Deden Hidayat',
+    'IoT Developer',
     'Industrial IoT',
     'Protocol Middleware',
     'MQTT',
     'Modbus',
     'BACnet',
+    'OPC-UA',
+    'OTA Fleet Control',
+    'DCIM',
     'Next.js',
     'TypeScript',
-    'Embedded',
+    'Full-Stack IoT',
   ],
-  authors: [{ name: 'Deden Hidayat', url: 'https://github.com/deenqtt' }],
+  authors: [{ name: siteProfile.name, url: siteProfile.github }],
   alternates: { canonical: '/' },
   openGraph: {
     type: 'website',
     locale: 'en_US',
-    url: siteUrl,
-    title: 'Deden Hidayat — Software Engineer · Industrial IoT',
+    url: siteProfile.siteUrl,
+    title: 'Deden Hidayat — IoT Developer',
     description:
-      'Industrial IoT software engineer building protocol middleware, realtime telemetry, OTA systems, and full-stack dashboards.',
-    siteName: 'Deden Hidayat',
+      'IoT Developer building industrial platforms, protocol gateways, GitOps OTA fleet control planes, and real-time dashboards.',
+    siteName: siteProfile.name,
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Deden Hidayat — Software Engineer · Industrial IoT',
+    title: 'Deden Hidayat — IoT Developer',
     description:
-      'Industrial IoT software engineer building protocol middleware, realtime telemetry, OTA systems, and full-stack dashboards.',
+      'IoT Developer building industrial platforms, protocol gateways, GitOps OTA fleet control planes, and real-time dashboards.',
   },
   robots: { index: true, follow: true },
 };
 
+const themeInitScript = `
+(function() {
+  try {
+    var stored = localStorage.getItem('theme');
+    var theme = stored === 'light' ? 'light' : 'dark';
+    document.documentElement.classList.toggle('dark', theme === 'dark');
+  } catch (e) {
+    document.documentElement.classList.add('dark');
+  }
+})();
+`;
+
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className={`${rajdhani.variable} ${outfit.variable} ${jetbrainsMono.variable}`}>
-      <body className="antialiased overflow-x-hidden">{children}</body>
+    <html
+      lang="en"
+      className={`dark ${GeistSans.variable} ${GeistMono.variable}`}
+      suppressHydrationWarning
+    >
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: themeInitScript }} />
+      </head>
+      <body className="antialiased overflow-x-hidden bg-[var(--bg)] text-[var(--ink)] font-sans">
+        <AppShellProvider>
+          {children}
+          <CommandPalette />
+          <MediaLightbox />
+        </AppShellProvider>
+      </body>
     </html>
   );
 }

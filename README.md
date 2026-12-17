@@ -1,36 +1,38 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Deden Hidayat — IoT Developer Portfolio
 
-## Getting Started
+Modern Next.js 14 portfolio showcasing production Industrial IoT software, protocol gateways, GitOps OTA fleet control planes, and full-stack web platforms.
 
-First, run the development server:
+**Live:** [my-porto-coral.vercel.app](https://my-porto-coral.vercel.app)
+
+## Highlights
+
+- **Editorial Monochrome UI:** Built with Next.js 14 App Router, Tailwind CSS, Geist Sans & Mono, and switchable Dark (`#050505`) / Light (`#FFFFFF`) themes.
+- **Real Product Media:** Looping H.264 showcase reels (`SMARTRACK DCIM`, `USB-C PD 60W Smart PSU`) and real application screenshots (`OTA Central`, `IOT BOM List`, `ROS 2 AMR`) with a full-viewport inspection lightbox.
+- **Interactive Engineering Proof:** Live **11-Protocol Router** widget (`NexaBrick-Node`), interactive **Canary Rollout & Auto-Rollback** state machine (`OTA Central`), Framer Motion shared-element filter tabs, and a global **`⌘K` Command Palette**.
+- **Hardened Contact Pipeline:** Rate-limited `/api/contact` endpoint backed by Resend with input trimming, subject sanitization, honeypot filtering, and accessible form feedback.
+
+## Development
 
 ```bash
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open [http://localhost:3000](http://localhost:3000).
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Verification
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+```bash
+npm run lint
+npx tsc --noEmit
+npm run build
+```
 
-## Learn More
+## Environment Variables
 
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+| Variable | Description |
+| :--- | :--- |
+| `RESEND_API_KEY` | Resend API key for `/api/contact` email delivery |
+| `EMAIL_FROM` | Optional sender address (defaults to Resend onboarding address) |
+| `EMAIL_TO` | Recipient email (defaults to `dedenh842@gmail.com`) |
+| `NEXT_PUBLIC_SITE_URL` | Canonical production URL for metadata, sitemap, and OpenGraph |
