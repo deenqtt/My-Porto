@@ -479,6 +479,202 @@ function LightMatPlatformCard({
   );
 }
 
+function AmrFleetCard({ project }: { project: Project }) {
+  const videoRef = useRef<HTMLVideoElement>(null);
+  const [tabIndex, setTabIndex] = useState(0);
+  const [paused, setPaused] = useState(false);
+  const { openLightbox } = useAppShell();
+
+  const video = project.video;
+  const shots = project.screenshots ?? [];
+  const tabs: Array<
+    | { kind: 'video'; label: string }
+    | { kind: 'image'; label: string; shotIndex: number }
+  > = [
+    ...(video ? [{ kind: 'video' as const, label: 'Demo Reel' }] : []),
+    ...shots.map((shot, idx) => ({
+      kind: 'image' as const,
+      label: shot.label,
+      shotIndex: idx,
+    })),
+  ];
+
+  const activeTab = tabs[tabIndex] ?? tabs[0];
+  const activeShot =
+    activeTab?.kind === 'image' ? shots[activeTab.shotIndex] : undefined;
+
+  const togglePlayback = () => {
+    const el = videoRef.current;
+    if (!el) return;
+    if (el.paused) {
+      el.play().catch(() => {});
+      setPaused(false);
+    } else {
+      el.pause();
+      setPaused(true);
+    }
+  };
+
+  const handleTabSelect = (idx: number) => {
+    setTabIndex(idx);
+    setPaused(false);
+  };
+
+  const openActiveLightbox = () => {
+    if (activeTab?.kind === 'video' && video) {
+      openLightbox({
+        type: 'video',
+        src: video.src,
+        poster: video.poster,
+        alt: video.alt,
+        title: project.title,
+        caption: project.outcome,
+      });
+    } else if (activeShot) {
+      openLightbox({
+        type: 'image',
+        src: activeShot.src,
+        alt: activeShot.alt,
+        title: `${project.title} — ${activeShot.label}`,
+        caption: project.outcome,
+        width: activeShot.width,
+        height: activeShot.height,
+      });
+    }
+  };
+
+  return (
+    <motion.article
+      layout
+      initial={{ opacity: 0, y: 12 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: true, amount: 0.15 }}
+      transition={{ duration: 0.35 }}
+      className="md:col-span-6 rounded-2xl border border-[var(--border)] bg-[var(--surface)] hover:border-[var(--border-strong)] transition-colors overflow-hidden flex flex-col justify-between p-5 sm:p-6 gap-5"
+    >
+      <div className="space-y-3">
+        <div className="flex items-center justify-between gap-2 min-h-[30px]">
+          <div className="inline-flex items-center rounded-lg border border-[var(--border)] bg-[var(--bg-subtle)] p-0.5">
+            {tabs.map((tab, idx) => (
+              <button
+                key={tab.label}
+                type="button"
+                onClick={() => handleTabSelect(idx)}
+                className={`relative px-2.5 py-1 rounded-md text-xs font-medium transition-colors ${
+                  idx === tabIndex
+                    ? 'text-[var(--btn-ink)]'
+                    : 'text-[var(--ink-secondary)] hover:text-[var(--ink)]'
+                }`}
+              >
+                {idx === tabIndex && (
+                  <motion.span
+                    layoutId="amr-ui-tab"
+                    transition={{ type: 'spring', stiffness: 460, damping: 36 }}
+                    className="absolute inset-0 rounded-md bg-[var(--btn-bg)]"
+                  />
+                )}
+                <span className="relative z-10">{tab.label}</span>
+              </button>
+            ))}
+          </div>
+
+          {activeTab && (
+            <button
+              type="button"
+              onClick={openActiveLightbox}
+              aria-label={`Inspect ${project.title} ${activeTab.label}`}
+              className="inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-md border border-[var(--border)] text-[var(--ink-secondary)] hover:text-[var(--ink)] hover:border-[var(--border-strong)] transition-colors"
+            >
+              <Maximize2 className="h-3.5 w-3.5" />
+            </button>
+          )}
+        </div>
+
+        {activeTab?.kind === 'video' && video ? (
+          <div className="relative aspect-[16/10] w-full rounded-xl border border-[var(--border)] bg-[#08080a] overflow-hidden shadow-[inset_0_1px_0_rgba(255,255,255,0.06)]">
+            <video
+              ref={videoRef}
+              src={video.src}
+              poster={video.poster}
+              autoPlay
+              muted
+              loop
+              playsInline
+              preload="auto"
+              className="h-full w-full object-cover"
+            />
+            <div className="absolute bottom-2.5 right-2.5 flex items-center gap-1.5">
+              <button
+                type="button"
+                onClick={togglePlayback}
+                aria-label={paused ? 'Play AMR demo reel' : 'Pause AMR demo reel'}
+                className="inline-flex h-7 w-7 items-center justify-center rounded-md border border-white/15 bg-black/60 backdrop-blur-sm text-white hover:bg-black/80 transition-colors"
+              >
+                {paused ? <Play className="h-3 w-3" /> : <Pause className="h-3 w-3" />}
+              </button>
+            </div>
+          </div>
+        ) : (
+          activeShot && (
+            <button
+              type="button"
+              onClick={openActiveLightbox}
+              className="group relative block aspect-[16/10] w-full rounded-xl border border-[var(--border)] bg-[#08080a] overflow-hidden shadow-[inset_0_1px_0_rgba(255,255,255,0.06)] text-left"
+            >
+              <Image
+                src={activeShot.src}
+                alt={activeShot.alt}
+                width={activeShot.width}
+                height={activeShot.height}
+                className="h-full w-full object-cover object-top transition-transform duration-500 ease-out group-hover:scale-[1.02]"
+              />
+            </button>
+          )
+        )}
+      </div>
+
+      <div className="space-y-3">
+        <div className="flex items-start justify-between gap-3">
+          <div className="space-y-1">
+            <p className="font-mono text-[11px] text-[var(--ink-muted)]">{project.eyebrow}</p>
+            <h3 className="text-lg sm:text-xl font-medium tracking-[-0.025em] text-[var(--ink)]">
+              <Link href={`/work/${project.slug}`} className="hover:opacity-80 transition-opacity">
+                {project.title}
+              </Link>
+            </h3>
+          </div>
+          <div className="flex items-center gap-3 shrink-0 pt-1">
+            {project.repo && (
+              <a
+                href={project.repo}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-1 text-xs font-medium text-[var(--ink-secondary)] hover:text-[var(--ink)] transition-colors"
+              >
+                GitHub
+                <ArrowUpRight className="h-3.5 w-3.5" />
+              </a>
+            )}
+            <Link
+              href={`/work/${project.slug}`}
+              className="inline-flex items-center gap-1 text-xs font-medium text-[var(--ink-secondary)] hover:text-[var(--ink)] transition-colors"
+            >
+              Case study
+              <ArrowRight className="h-3.5 w-3.5" />
+            </Link>
+          </div>
+        </div>
+
+        <p className="text-[14px] text-[var(--ink-secondary)] leading-relaxed">
+          {project.outcome}
+        </p>
+
+        <TechTags items={project.tech} />
+      </div>
+    </motion.article>
+  );
+}
+
 function SideProjectHardwareStrip({ project }: { project: Project }) {
   const videoRef = useRef<HTMLVideoElement>(null);
   const [paused, setPaused] = useState(false);
@@ -621,13 +817,7 @@ export function WorkShowcase() {
           />
         );
       case 'amr':
-        return (
-          <LightMatPlatformCard
-            key={project.slug}
-            project={project}
-            layoutTabId="amr-ui-tab"
-          />
-        );
+        return <AmrFleetCard key={project.slug} project={project} />;
       case 'usbc-pd-smart-psu':
         return <SideProjectHardwareStrip key={project.slug} project={project} />;
       default:
