@@ -2,7 +2,7 @@
 
 Modern Next.js 14 portfolio showcasing production Industrial IoT software, protocol gateways, GitOps OTA fleet control planes, and full-stack web platforms.
 
-**Live:** [my-porto-coral.vercel.app](https://my-porto-coral.vercel.app)
+**Live:** [dedenportofolio.my.id](https://dedenportofolio.my.id)
 
 ## Highlights
 

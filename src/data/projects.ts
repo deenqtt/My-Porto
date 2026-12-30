@@ -50,7 +50,7 @@ export const siteProfile = {
   github: 'https://github.com/deenqtt',
   linkedin: 'https://www.linkedin.com/in/deden-hidayat-a0b08524a/',
   cvUrl: '/CV-DedenHidayat.pdf',
-  siteUrl: process.env.NEXT_PUBLIC_SITE_URL ?? 'https://my-porto-coral.vercel.app',
+  siteUrl: process.env.NEXT_PUBLIC_SITE_URL ?? 'https://dedenportofolio.my.id',
 } as const;
 
 export const projects: Project[] = [

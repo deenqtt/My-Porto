@@ -87,7 +87,7 @@ export default function OpengraphImage() {
             color: '#71717a',
           }}
         >
-          <span>my-porto-coral.vercel.app</span>
+          <span>dedenportofolio.my.id</span>
           <span>github.com/deenqtt</span>
         </div>
       </div>
