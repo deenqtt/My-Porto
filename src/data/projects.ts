@@ -259,6 +259,50 @@ export const projects: Project[] = [
     ],
   },
   {
+    slug: 'mote',
+    title: 'Mote — Native MQTT Workbench',
+    shortTitle: 'Mote MQTT Client',
+    category: 'Side Projects',
+    eyebrow: 'Open Source · v0.2.1 · Rust + Tauri v2',
+    outcome:
+      'Ultra-lightweight desktop MQTT v5 client — 3.9 MB .deb, 166 ms cold start, 10k msg/s sustained, and 0 B default disk bloat.',
+    overview:
+      'Built to replace bloated Electron MQTT clients with a calm, keyboard-first, memory-bounded native desktop workbench for live Industrial IoT systems across Linux, Windows, and macOS.',
+    hardProblem:
+      'Sustaining 10,000 msg/s bursts from live industrial brokers without UI freezes or SQLite disk bloat, while protecting production brokers with explicit PROD publish guards and screen-share privacy masking.',
+    deliverables: [
+      'Engineered a Rust MQTT v3.1.1 / v5.0 core (rumqttc) with jittered reconnect backoff, PROD publish confirmation guards, and bounded in-memory ring buffers (0 B default disk growth).',
+      'Built a 51.8 kB gzipped Svelte 5 two-pane workbench featuring a live topic tree, timeline stream, structural JSON diff, 60-sample sparklines, hex inspector, and Ctrl+K command palette.',
+      'Added opt-in zstd-compressed SQLite WAL history browser, pure-Rust publish template macros, 1-click MQTTX JSON import into OS keyring, and screen-share privacy mode.',
+      'Automated multi-platform CI releases (Linux .deb/AppImage, Windows NSIS/MSI, macOS Universal .dmg) with SHA-256 checksums, 81 automated tests, and SLSA v1 provenance attestations.',
+    ],
+    role: 'Solo Author',
+    scope: 'Open Source · Cross-Platform Desktop Tool',
+    year: '2026',
+    status: 'Open Source',
+    tech: ['Rust', 'Tauri v2', 'Svelte 5', 'MQTT v5', 'SQLite WAL', 'GitHub Actions'],
+    demo: 'https://github.com/deenqtt/mote/releases/latest',
+    repo: 'https://github.com/deenqtt/mote',
+    screenshots: [
+      {
+        src: '/media/mote-dark.webp',
+        alt: 'Mote dark mode MQTT workbench inspecting live SmartRack telemetry payload and topic tree',
+        label: 'Dark UI',
+        tone: 'dark',
+        width: 1280,
+        height: 800,
+      },
+      {
+        src: '/media/mote-light.webp',
+        alt: 'Mote light mode MQTT workbench with topic tree, JSON payload inspector, and quick publish bar',
+        label: 'Light UI',
+        tone: 'light',
+        width: 1280,
+        height: 800,
+      },
+    ],
+  },
+  {
     slug: 'usbc-pd-smart-psu',
     title: 'USB-C PD 60W Smart PSU',
     shortTitle: 'USB-C PD 60W PSU',
@@ -341,7 +385,7 @@ export const stackColumns: Array<{ label: string; items: string[] }> = [
   },
   {
     label: 'Backend',
-    items: ['Python', 'FastAPI', 'Hono', 'Node.js', 'PostgreSQL', 'Prisma'],
+    items: ['Python', 'FastAPI', 'Rust', 'Hono', 'Node.js', 'PostgreSQL', 'Prisma'],
   },
   {
     label: 'Protocols',

@@ -675,6 +675,189 @@ function AmrFleetCard({ project }: { project: Project }) {
   );
 }
 
+function MoteWorkbenchCard({ project }: { project: Project }) {
+  const [tabIndex, setTabIndex] = useState(0);
+  const { openLightbox } = useAppShell();
+  const shots = project.screenshots ?? [];
+  const activeShot = shots[tabIndex] ?? shots[0];
+  const isLightShot = activeShot?.tone === 'light';
+
+  return (
+    <motion.article
+      layout
+      initial={{ opacity: 0, y: 12 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: true, amount: 0.15 }}
+      transition={{ duration: 0.35 }}
+      className="md:col-span-12 surface-card-interactive overflow-hidden"
+    >
+      <div className="grid grid-cols-1 lg:grid-cols-[1.45fr_1fr] items-center gap-6 p-5 sm:p-7">
+        {/* Left: Dark / Light live desktop UI switcher */}
+        <div className="space-y-3">
+          <div className="flex items-center justify-between gap-2">
+            <div className="inline-flex items-center rounded-lg border border-[var(--border)] bg-[var(--bg-subtle)] p-0.5">
+              {shots.map((shot, idx) => (
+                <button
+                  key={shot.label}
+                  type="button"
+                  onClick={() => setTabIndex(idx)}
+                  className={`relative px-2.5 py-1 rounded-md text-xs font-medium transition-colors ${
+                    idx === tabIndex
+                      ? 'text-[var(--btn-ink)]'
+                      : 'text-[var(--ink-secondary)] hover:text-[var(--ink)]'
+                  }`}
+                >
+                  {idx === tabIndex && (
+                    <motion.span
+                      layoutId="mote-ui-tab"
+                      transition={{ type: 'spring', stiffness: 460, damping: 36 }}
+                      className="absolute inset-0 rounded-md bg-[var(--btn-bg)]"
+                    />
+                  )}
+                  <span className="relative z-10">{shot.label}</span>
+                </button>
+              ))}
+            </div>
+
+            {activeShot && (
+              <button
+                type="button"
+                onClick={() =>
+                  openLightbox({
+                    type: 'image',
+                    src: activeShot.src,
+                    alt: activeShot.alt,
+                    title: `${project.title} — ${activeShot.label}`,
+                    caption: project.outcome,
+                    width: activeShot.width,
+                    height: activeShot.height,
+                  })
+                }
+                aria-label={`Inspect Mote ${activeShot.label} screenshot`}
+                className="inline-flex h-7 w-7 items-center justify-center rounded-md border border-[var(--border)] text-[var(--ink-secondary)] hover:text-[var(--ink)] hover:border-[var(--border-strong)] transition-colors"
+              >
+                <Maximize2 className="h-3.5 w-3.5" />
+              </button>
+            )}
+          </div>
+
+          {activeShot && (
+            <button
+              type="button"
+              onClick={() =>
+                openLightbox({
+                  type: 'image',
+                  src: activeShot.src,
+                  alt: activeShot.alt,
+                  title: `${project.title} — ${activeShot.label}`,
+                  caption: project.outcome,
+                  width: activeShot.width,
+                  height: activeShot.height,
+                })
+              }
+              className={`group relative block w-full rounded-xl border border-[var(--border)] overflow-hidden text-left transition-colors ${
+                isLightShot
+                  ? 'bg-[var(--media-mat)] p-2 sm:p-2.5'
+                  : 'bg-[#08080a] shadow-[inset_0_1px_0_rgba(255,255,255,0.06)]'
+              }`}
+            >
+              <div
+                className={
+                  isLightShot
+                    ? 'overflow-hidden rounded-lg ring-1 ring-black/10 bg-white'
+                    : 'overflow-hidden'
+                }
+              >
+                <Image
+                  src={activeShot.src}
+                  alt={activeShot.alt}
+                  width={activeShot.width}
+                  height={activeShot.height}
+                  className="w-full h-auto object-cover transition-transform duration-500 ease-out group-hover:scale-[1.02]"
+                />
+              </div>
+            </button>
+          )}
+        </div>
+
+        {/* Right: Scannable summary & measured specs */}
+        <div className="space-y-4">
+          <div className="inline-flex items-center gap-2 font-mono text-[11px] text-[var(--ink-muted)]">
+            <span className="h-1.5 w-1.5 rounded-full bg-[var(--accent)]" />
+            <span>{project.eyebrow}</span>
+          </div>
+
+          <div className="space-y-2">
+            <h3 className="text-xl sm:text-2xl font-medium tracking-[-0.025em] text-[var(--ink)]">
+              <Link href={`/work/${project.slug}`} className="hover:opacity-80 transition-opacity">
+                {project.title}
+              </Link>
+            </h3>
+            <p className="text-[15px] text-[var(--ink-secondary)] leading-relaxed">
+              {project.outcome}
+            </p>
+          </div>
+
+          {/* Empirical benchmark strip */}
+          <div className="grid grid-cols-3 gap-2 pt-1">
+            {[
+              { value: '3.9 MB', label: 'Linux .deb' },
+              { value: '166 ms', label: 'Cold start' },
+              { value: '10k/s', label: 'Sustained' },
+            ].map((stat) => (
+              <div
+                key={stat.label}
+                className="rounded-lg border border-[var(--border)] bg-[var(--bg-subtle)] px-2.5 py-2"
+              >
+                <div className="font-mono text-xs font-medium text-[var(--ink)] tabular-nums">
+                  {stat.value}
+                </div>
+                <div className="font-mono text-[10px] text-[var(--ink-muted)]">
+                  {stat.label}
+                </div>
+              </div>
+            ))}
+          </div>
+
+          <TechTags items={project.tech} />
+
+          <div className="pt-2 flex flex-wrap items-center gap-3">
+            <Link
+              href={`/work/${project.slug}`}
+              className="inline-flex items-center gap-1.5 h-9 px-3.5 rounded-lg bg-[var(--btn-bg)] text-[var(--btn-ink)] text-xs font-medium hover:opacity-90 active:scale-[0.97] transition-all"
+            >
+              Case study
+              <ArrowRight className="h-3.5 w-3.5" />
+            </Link>
+            {project.repo && (
+              <a
+                href={project.repo}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-1 h-9 px-3.5 rounded-lg border border-[var(--border-strong)] text-xs font-medium text-[var(--ink)] hover:bg-[var(--surface-elevated)] active:scale-[0.97] transition-all"
+              >
+                GitHub
+                <ArrowUpRight className="h-3.5 w-3.5" />
+              </a>
+            )}
+            {project.demo && (
+              <a
+                href={project.demo}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-1 text-xs font-medium text-[var(--ink-secondary)] hover:text-[var(--ink)] transition-colors"
+              >
+                Releases
+                <ArrowUpRight className="h-3.5 w-3.5" />
+              </a>
+            )}
+          </div>
+        </div>
+      </div>
+    </motion.article>
+  );
+}
+
 function SideProjectHardwareStrip({ project }: { project: Project }) {
   const videoRef = useRef<HTMLVideoElement>(null);
   const [paused, setPaused] = useState(false);
@@ -818,6 +1001,8 @@ export function WorkShowcase() {
         );
       case 'amr':
         return <AmrFleetCard key={project.slug} project={project} />;
+      case 'mote':
+        return <MoteWorkbenchCard key={project.slug} project={project} />;
       case 'usbc-pd-smart-psu':
         return <SideProjectHardwareStrip key={project.slug} project={project} />;
       default:
@@ -881,6 +1066,35 @@ export function WorkShowcase() {
         >
           {visibleProjects.map(renderCard)}
         </motion.div>
+
+        {/* Quiet 1-line pointer to additional open-source tools without visual bloat */}
+        <div className="mt-8 pt-6 border-t border-[var(--border)] flex flex-wrap items-center justify-between gap-3 text-xs text-[var(--ink-muted)]">
+          <span className="font-mono text-[11px] uppercase tracking-[0.1em]">
+            More Open Source on GitHub
+          </span>
+          <div className="flex flex-wrap items-center gap-x-5 gap-y-2">
+            <a
+              href="https://github.com/deenqtt/edgenote"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-1 text-[var(--ink-secondary)] hover:text-[var(--ink)] transition-colors"
+            >
+              <span className="font-medium text-[var(--ink)]">EdgeNote</span>
+              <span>— GNOME &amp; Rust floating scratchpad</span>
+              <ArrowUpRight className="h-3.5 w-3.5 opacity-70" />
+            </a>
+            <a
+              href="https://github.com/deenqtt/hardware-pcb-design"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-1 text-[var(--ink-secondary)] hover:text-[var(--ink)] transition-colors"
+            >
+              <span className="font-medium text-[var(--ink)]">hardware-pcb-design</span>
+              <span>— KiCad 10 AI agent skill</span>
+              <ArrowUpRight className="h-3.5 w-3.5 opacity-70" />
+            </a>
+          </div>
+        </div>
       </div>
     </section>
   );
