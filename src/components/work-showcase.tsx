@@ -41,7 +41,7 @@ function SmartrackCard({ project }: { project: Project }) {
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, amount: 0.15 }}
       transition={{ duration: 0.35 }}
-      className="md:col-span-12 rounded-2xl border border-[var(--border)] bg-[var(--surface)] hover:border-[var(--border-strong)] transition-colors overflow-hidden"
+      className="md:col-span-12 surface-card-interactive overflow-hidden"
     >
       <div className="grid grid-cols-1 lg:grid-cols-[1.45fr_1fr] items-center gap-6 p-5 sm:p-7">
         {/* Left: Dark-framed interactive screenshot switcher */}
@@ -123,7 +123,7 @@ function SmartrackCard({ project }: { project: Project }) {
         {/* Right: Scannable summary */}
         <div className="space-y-4">
           <div className="inline-flex items-center gap-2 font-mono text-[11px] text-[var(--ink-muted)]">
-            <span className="h-1.5 w-1.5 rounded-full bg-[#22c55e]" />
+            <span className="h-1.5 w-1.5 rounded-full bg-[var(--accent)]" />
             <span>{project.eyebrow}</span>
           </div>
 
@@ -178,7 +178,7 @@ function OtaCentralCard({ project }: { project: Project }) {
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, amount: 0.15 }}
       transition={{ duration: 0.35 }}
-      className="md:col-span-7 rounded-2xl border border-[var(--border)] bg-[var(--surface)] hover:border-[var(--border-strong)] transition-colors overflow-hidden flex flex-col justify-between p-5 sm:p-6 gap-5"
+      className="md:col-span-7 surface-card-interactive overflow-hidden flex flex-col justify-between p-5 sm:p-6 gap-5"
     >
       <div className="space-y-3">
         <div className="flex items-center justify-between gap-2">
@@ -299,7 +299,7 @@ function ProtocolOutCard({ project }: { project: Project }) {
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, amount: 0.15 }}
       transition={{ duration: 0.35 }}
-      className="md:col-span-5 rounded-2xl border border-[var(--border)] bg-[var(--surface)] hover:border-[var(--border-strong)] transition-colors overflow-hidden flex flex-col justify-between p-5 sm:p-6 gap-5"
+      className="md:col-span-5 surface-card-interactive overflow-hidden flex flex-col justify-between p-5 sm:p-6 gap-5"
     >
       <ProtocolRouterWidget layoutId="home-protocol-pill" />
 
@@ -351,7 +351,7 @@ function LightMatPlatformCard({
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, amount: 0.15 }}
       transition={{ duration: 0.35 }}
-      className="md:col-span-6 rounded-2xl border border-[var(--border)] bg-[var(--surface)] hover:border-[var(--border-strong)] transition-colors overflow-hidden flex flex-col justify-between p-5 sm:p-6 gap-5"
+      className="md:col-span-6 surface-card-interactive overflow-hidden flex flex-col justify-between p-5 sm:p-6 gap-5"
     >
       <div className="space-y-3">
         <div className="flex items-center justify-between gap-2 min-h-[30px]">
@@ -550,7 +550,7 @@ function AmrFleetCard({ project }: { project: Project }) {
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, amount: 0.15 }}
       transition={{ duration: 0.35 }}
-      className="md:col-span-6 rounded-2xl border border-[var(--border)] bg-[var(--surface)] hover:border-[var(--border-strong)] transition-colors overflow-hidden flex flex-col justify-between p-5 sm:p-6 gap-5"
+      className="md:col-span-6 surface-card-interactive overflow-hidden flex flex-col justify-between p-5 sm:p-6 gap-5"
     >
       <div className="space-y-3">
         <div className="flex items-center justify-between gap-2 min-h-[30px]">
@@ -700,7 +700,7 @@ function SideProjectHardwareStrip({ project }: { project: Project }) {
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, amount: 0.15 }}
       transition={{ duration: 0.35 }}
-      className="md:col-span-12 rounded-2xl border border-[var(--border)] bg-[var(--surface)] hover:border-[var(--border-strong)] transition-colors overflow-hidden"
+      className="md:col-span-12 surface-card-interactive overflow-hidden"
     >
       <div className="grid grid-cols-1 md:grid-cols-[360px_1fr] items-center gap-5 sm:gap-7 p-4 sm:p-5">
         {video && (
@@ -828,16 +828,15 @@ export function WorkShowcase() {
   return (
     <section
       id="work"
-      className="border-t border-[var(--border)] scroll-mt-14 py-20 sm:py-28"
+      className="border-t border-[var(--border)] scroll-mt-14 py-24 sm:py-32"
     >
-      <div className="max-w-[1120px] mx-auto px-5 sm:px-8">
-        <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10">
-          <div>
-            <h2 className="text-2xl sm:text-[28px] font-medium tracking-[-0.03em] text-[var(--ink)]">
-              Selected Work
-            </h2>
-            <p className="mt-1.5 text-sm text-[var(--ink-secondary)]">
-              Production IIoT software, protocol middleware, fleet control planes, and side experiments.
+      <div className="container-shell">
+        <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-6 mb-12">
+          <div className="space-y-2">
+            <p className="section-eyebrow">01 / Selected Work</p>
+            <h2 className="type-h2">Production Systems</h2>
+            <p className="type-lead max-w-[540px]">
+              Industrial IoT platforms, protocol middleware, fleet control planes, and side experiments.
             </p>
           </div>
 
@@ -845,7 +844,7 @@ export function WorkShowcase() {
           <div
             role="tablist"
             aria-label="Filter projects by category"
-            className="inline-flex flex-wrap items-center gap-1 rounded-xl border border-[var(--border)] bg-[var(--bg-subtle)] p-1 self-start sm:self-auto"
+            className="inline-flex items-center gap-1 rounded-xl border border-[var(--border)] bg-[var(--bg-subtle)] p-1 self-start sm:self-auto max-w-full overflow-x-auto"
           >
             {FILTER_TABS.map((tab) => {
               const isActive = filter === tab;
@@ -856,7 +855,7 @@ export function WorkShowcase() {
                   role="tab"
                   aria-selected={isActive}
                   onClick={() => setFilter(tab)}
-                  className={`relative px-3 py-1.5 rounded-lg text-xs font-medium transition-colors ${
+                  className={`relative min-h-[36px] px-3 py-1.5 rounded-lg text-xs font-medium whitespace-nowrap shrink-0 active:scale-[0.97] transition-all ${
                     isActive
                       ? 'text-[var(--btn-ink)]'
                       : 'text-[var(--ink-secondary)] hover:text-[var(--ink)]'

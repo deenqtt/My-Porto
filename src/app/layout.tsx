@@ -5,6 +5,8 @@ import { siteProfile } from '@/data/projects';
 import { AppShellProvider } from '@/components/theme-provider';
 import { CommandPalette } from '@/components/command-palette';
 import { MediaLightbox } from '@/components/media-lightbox';
+import { LogoIntro } from '@/components/logo-intro';
+import { ScrollProgressBar } from '@/components/scroll-effects';
 import './globals.css';
 
 export const metadata: Metadata = {
@@ -74,6 +76,8 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       </head>
       <body className="antialiased overflow-x-hidden bg-[var(--bg)] text-[var(--ink)] font-sans">
         <AppShellProvider>
+          <LogoIntro />
+          <ScrollProgressBar />
           {children}
           <CommandPalette />
           <MediaLightbox />
